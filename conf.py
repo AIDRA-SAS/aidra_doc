@@ -49,7 +49,7 @@ source_suffix = '.rst'
 master_doc = 'index'
 
 # General information about the project.
-project = u'OCA Localización Ecuador'
+project = u'Documentacion AIDRA'
 
 copyright = u'2023,GPL'
 
