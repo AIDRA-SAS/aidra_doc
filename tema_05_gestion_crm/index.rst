@@ -2,7 +2,7 @@ TEMA 5. GESTIÓN DE RELACIONES CON EL CLIENTE (CRM)
 ===================================================
 
 Importancia y función de los sistemas CRM
-=========================================
+-----------------------------------------
 
 Este sistema se ocupa de la gestión de las tareas específicas de la venta que no
 cubre el módulo de ventas del ERP. Este tipo de tareas va más allá de la mera
@@ -458,7 +458,7 @@ icono con forma de persona (véase figura 99).
 Consulta de pendientes
 ----------------------
 
-Para consultar el listado de actividades comerciales pendientes de realizar, se
+Para consultar el listadogit clone --recurse-submodules --branch leonardo_tasks_purchase git@github.com:loixs/apdayc.git de actividades comerciales pendientes de realizar, se
 debe acceder al menú **VENTAS**, **FLUJO DE VENTAS** y utilizar el filtro de
 **ACTIVIDADES A REALIZAR**.
 
