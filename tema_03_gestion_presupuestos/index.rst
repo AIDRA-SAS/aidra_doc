@@ -6,8 +6,6 @@ clientes. Además, se aprende a gestionar la necesidad de lanzar órdenes de
 producción o compra cuando no exista stock suficiente de producto en el almacén
 de la empresa.
 
-Gestión de ventas de productos manufacturados contra stock
-==========================================================
 
 Introducción de pedidos de venta
 --------------------------------
@@ -370,7 +368,7 @@ pulsando sobre el campo **FECHA PREVISTA**.
    Figura 42. Trazabilidad del producto. Fuente: www.odoo.es
 
 Gestión de ventas de productos manufacturados bajo pedido
-=========================================================
+---------------------------------------------------------
 
 Para finalizar el presente capítulo, se analiza un ejemplo con un producto que
 es fabricado bajo pedido en la empresa. Se supone que se dispone de stock cero.

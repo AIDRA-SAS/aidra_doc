@@ -39,7 +39,7 @@ continuación, se abordan algunas de las operaciones que se pueden realizar con
 este complemento que, a efectos prácticos, funciona como un módulo más de Odoo.
 
 Nuevos menús tras la instalación de la extensión CRM
-====================================================
+----------------------------------------------------
 
 La extensión del CRM se debe incluir en la preinstalación, tras la instalación
 del módulo CRM se muestran, dentro del menú **VENTAS**, nuevos submenús.
@@ -57,7 +57,7 @@ DE CREAR UNA OPORTUNIDAD O UN CLIENTE**. Posteriormente, se debe pulsar el botó
    Figura 81. Opción para activar para el uso de iniciativas. Fuente: www.odoo.es
 
 Definición del flujo de ventas
-==============================
+..............................
 
 La primera tarea que se debe realizar cuando se configura el módulo de CRM, es
 la definición del proceso que sigue una oportunidad de venta a un cliente en la
@@ -139,7 +139,7 @@ NEGOCIACIÓN mediante la opción **CAMBIAR LA PROBABILIDAD AUTOMÁTICAMENTE**. U
 vez realizados los cambios se debe seleccionar GUARDAR.
 
 Alta del equipo comercial
-=========================
+-------------------------
 
 Para configurar el equipo comercial se debe dar de alta a sus diferentes
 miembros, para que tengan acceso al sistema, y puedan introducir los datos
@@ -189,7 +189,7 @@ correctamente configurado y confirmar su cuenta, se debe acceder al sistema, con
 cada usuario introducido.
 
 Asignación de los clientes actuales al personal comercial
-=========================================================
+---------------------------------------------------------
 
 Una vez dados de alta los miembros del equipo comercial en el sistema, se procede
 a asignar los clientes que están dados de alta al personal del equipo comercial.
@@ -213,7 +213,7 @@ Tras ello, se debe pulsar el botón **GUARDAR** de la parte superior para
 almacenar el cambio.
 
 Introducción de la actividad comercial del equipo de ventas
-===========================================================
+-----------------------------------------------------------
 
 Una vez configurados las etapas del flujo de ventas, el equipo comercial y su
 asignación a clientes, se debe proceder a introducir la actividad comercial que

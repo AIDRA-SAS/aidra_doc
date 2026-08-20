@@ -10,7 +10,7 @@ de la empresa, tales como Libro Mayor, Cuenta de Pérdidas y Ganancias o Balance
 de Situación.
 
 Creación y contabilización de facturas de venta y de compra
-===========================================================
+-----------------------------------------------------------
 
 Para crear las facturas asociadas a los pedidos de venta registrados se debe
 acceder al módulo **VENTAS**, submenú **PEDIDOS**, **PEDIDOS**, todos ellos en
@@ -214,7 +214,7 @@ relacionada con los aspectos contables de la empresa (véase figura 62).
    Figura 62. Resumen de la información contable. Fuente: www.odoo.es
 
 Registro de cobros y pagos de facturas
-======================================
+--------------------------------------
 
 Tras haber registrado y contabilizado las facturas, tanto de venta como de
 compra, se debe proceder al cobro y pago de las mismas.
@@ -318,8 +318,9 @@ accede al detalle de los mismos.
 
    Figura 71. Listado de asientos contables creados automáticamente. Fuente: www.odoo.es
 
-Alta de asientos contables
-==========================
+
+Asientos contables
+------------------
 
 Complementariamente al registro y contabilización de facturas, así como de sus
 pagos y cobros, se deben dar de alta asientos contables vinculados a actividades
@@ -362,8 +363,8 @@ posteriormente, el botón **CONTABILIZAR** (o **PUBLICAR**) (véase figura 74).
 Una vez contabilizado, el apunte contable queda registrado en el sistema. En
 caso de que el asiento no esté cuadrado, el sistema informa de este hecho.
 
-Consulta de estados contables
-=============================
+Estados Contables
+-----------------
 
 Lo primero es visualizar el **LIBRO DIARIO DE LA EMPRESA**, es decir, el listado
 de asientos contables por fecha. Para ello, se debe acceder al módulo
