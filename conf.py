@@ -49,9 +49,9 @@ source_suffix = '.rst'
 master_doc = 'index'
 
 # General information about the project.
-project = u'OCA Localización Ecuador'
+project = u'Odoo Documentacion'
 
-copyright = u'2023,GPL'
+copyright = u'2026,GPL'
 
 # The version info for the project you're documenting, acts as replacement for
 # |version| and |release|, also used in various other places throughout the
@@ -185,7 +185,7 @@ html_static_path = ['nstatic','_build/html/_static/assets']
 #html_file_suffix = None
 
 # Output file base name for HTML help builder.
-htmlhelp_basename = 'Oca_Documentation_Ecuador'
+htmlhelp_basename = 'Odoo Documentacio'
 
 
 # -- Options for LaTeX output ---------------------------------------------
@@ -205,7 +205,7 @@ latex_elements = {
 # (source start file, target name, title,
 #  author, documentclass [howto, manual, or own class]).
 latex_documents = [
-  ('index', 'Oca_Documentation_Ecuador.tex', u'Oca_Documentation_Ecuador',
+  ('index', 'Odoo_Documentacion.tex', u'Odoo Documentacion',
    u'', 'manual')
 ]
 
