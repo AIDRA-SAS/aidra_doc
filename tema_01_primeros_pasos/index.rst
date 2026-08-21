@@ -9,7 +9,7 @@ Para acceder a las prácticas deberá seguir las indicaciones proporcionadas por
 el profesorado e introducir sus credenciales de acceso.
 
 Introducción de datos de la empresa
-===================================
+-----------------------------------
 
 Para introducir/modificar los datos básicos de su compañía, se debe seleccionar
 el menú **USUARIOS Y COMPAÑÍAS** de la parte superior de su pantalla y luego la
