@@ -1,6 +1,6 @@
 ======================
 Introducción
-======================
+=====================
 
 Este manual tiene por objetivo que el alumnado alcance el conocimiento
 suficiente para configurar y utilizar Odoo, uno de los sistemas ERP (*Enterprise
@@ -12,7 +12,7 @@ la mayoría de los negocios con independencia del tamaño de la compañía o del
 sector al que esta pertenezca. Integra, por lo general, los módulos de
 producción, compras, finanzas, ventas y logística, habitualmente combinados con
 CRM (*Customer Relationship Management*, gestión de la relación con los
-clientes) y BI (*Business Intelligence*, inteligencia de negocio).
+clientes) y BI (*Business Intelligence*, inteligencia de negocio) .
 
 Al tratarse de un ERP, Odoo permite abordar desde una única herramienta la
 gestión de productos, clientes y proveedores; la de presupuestos, pedidos y
