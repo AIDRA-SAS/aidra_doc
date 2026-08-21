@@ -13,4 +13,4 @@ ODOO
    tema_03_gestion_presupuestos/index
    tema_04_gestion_contable/index
    tema_05_gestion_crm/index
-   bibliografia
+  
