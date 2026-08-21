@@ -3,20 +3,15 @@ TEMA 1: PRIMEROS PASOS Y PUESTA EN MARCHA
 ==========================================
 
 Creación del entorno inicial
-============================
+----------------------------
 
 Para acceder a las prácticas siga las indicaciones del profesorado e introduzca
 sus credenciales.
 
-<<<<<<< HEAD
 Tras iniciar sesión se muestra el **selector de aplicaciones**, accesible en todo
 momento desde el icono de cuadrícula situado en el extremo superior izquierdo de
 la pantalla. Desde él se abren las distintas aplicaciones instaladas: Ventas,
 Compra, Inventario, Fabricación, Contabilidad o CRM, entre otras.
-=======
-Introducción de datos de la empresa
------------------------------------
->>>>>>> 4d509c06c7c391205b0a90500402d9176a75b819
 
 La interfaz de Odoo 19 se compone de tres zonas:
 
