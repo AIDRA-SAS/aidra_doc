@@ -1,503 +1,540 @@
+========================
 TEMA 4: GESTIÓN CONTABLE
 ========================
 
-En el presente capítulo se muestra la operativa de creación de facturas,
-asociadas a los pedidos de ventas y compras ya analizados. También se muestra
-cómo dar de alta asientos contables, para poder realizar la contabilización. Es
-posible, entre otras funciones, anotar registros de cobros y pagos, préstamos o
-nóminas. Se capacita al alumno para aprender a consultar los estados contables
-de la empresa, tales como Libro Mayor, Cuenta de Pérdidas y Ganancias o Balance
+Este capítulo muestra la operativa de creación de facturas asociadas a los
+pedidos de venta y de compra ya analizados, así como el alta de asientos
+contables. El ERP permite, entre otras funciones, anotar cobros y pagos,
+préstamos o nóminas. El alumnado aprenderá también a consultar los estados
+contables de la empresa: Libro Mayor, Cuenta de Pérdidas y Ganancias o Balance
 de Situación.
+
+.. important::
+   Antes de comenzar debe estar instalado el **paquete de localización fiscal**
+   correspondiente al país de la empresa, disponible en **CONTABILIDAD ‣
+   CONFIGURACIÓN ‣ AJUSTES**. En el caso español, su instalación incorpora el
+   Plan General Contable, los impuestos —IVA repercutido y soportado—, las
+   posiciones fiscales y los modelos tributarios. La localización solo puede
+   instalarse mientras no existan asientos contabilizados, de modo que debe
+   abordarse al principio.
+
+Estados de una factura en Odoo 19
+=================================
+
+La nomenclatura de los estados cambió respecto a versiones anteriores del ERP y
+conviene fijarla antes de continuar, pues se emplea a lo largo de todo el
+capítulo:
+
+* **BORRADOR**: la factura existe pero no genera asiento contable; puede
+  modificarse o eliminarse libremente.
+* **PUBLICADO** —o **CONTABILIZADO**—: la factura se ha confirmado, tiene número
+  definitivo y ha generado su asiento contable. Sustituye al antiguo estado
+  **ABIERTO**.
+* **CANCELADO**: la factura se ha anulado.
+
+Con independencia del estado, cada factura muestra un **estado de pago**: **NO
+PAGADO**, **PARCIALMENTE PAGADO**, **PAGADO** o **EN PROCESO DE PAGO**. Conviene
+señalar, asimismo, que el botón que confirma una factura se denomina ahora
+**CONFIRMAR**, y no **VALIDAR**.
 
 Creación y contabilización de facturas de venta y de compra
 ===========================================================
 
-Para crear las facturas asociadas a los pedidos de venta registrados se debe
-acceder al módulo **VENTAS**, submenú **PEDIDOS**, **PEDIDOS**, todos ellos en
-el estado **A FACTURAR** (véase figura 46).
+Para crear las facturas asociadas a los pedidos de venta registrados, acceda a
+**VENTAS ‣ ÓRDENES ‣ ÓRDENES** y localice los pedidos cuyo estado de facturación
+sea **A FACTURAR** (véase figura 46). Resulta útil emplear la agrupación por
+**ESTADO DE FACTURACIÓN** del panel de filtros.
 
 .. figure:: figura_046.png
    :alt: Pedidos de venta dados de alta en el sistema
 
-   Figura 46. Pedidos de venta dados de alta en el sistema. Fuente: www.odoo.es
+   Figura 46. Pedidos de venta dados de alta en el sistema. Fuente: elaboración
+   propia a partir de Odoo 19 Enterprise.
 
-Para proceder a la facturación de estos se debe acceder al pedido pertinente y
-pulsar sobre el botón ubicado en la parte superior izquierda **CREAR FACTURA**
-(véase figura 47).
+Abra el pedido correspondiente y pulse el botón **CREAR FACTURA**, situado en la
+parte superior izquierda (véase figura 47).
 
 .. figure:: figura_047.png
    :alt: Proceso de creación de la factura de venta
 
-   Figura 47. Proceso de creación de la factura de venta. Fuente: www.odoo.es
+   Figura 47. Proceso de creación de la factura de venta. Fuente: elaboración
+   propia a partir de Odoo 19 Enterprise.
 
-Existen cuatro opciones a completar:
+El cuadro de diálogo ofrece tres opciones:
 
-* **LÍNEAS DE FACTURA**: si desea facturar las líneas de factura, ignorando los
-  anticipos que haya recibido anteriormente.
-* **LÍNEAS A FACTURAR (deducir pagos por adelantado)**: si desea facturar las
-  líneas de factura, deduciendo los anticipos que haya recibido anteriormente.
-  Esta es la opción predeterminada, ya que permite comprobar la existencia o no
-  de anticipos.
-* **DEPÓSITO (porcentaje)**: importe porcentual del anticipo.
-* **DEPÓSITO (cantidad fija)**: cantidad del anticipo.
+* **FACTURA REGULAR**: factura las líneas del pedido y deduce los anticipos
+  recibidos con anterioridad. Es la opción predeterminada.
+* **ANTICIPO (PORCENTAJE)**: importe porcentual del anticipo.
+* **ANTICIPO (IMPORTE FIJO)**: cuantía concreta del anticipo.
 
-Al seleccionar **LÍNEAS DE FACTURACIÓN**, se debe pulsar **CREAR Y VER
-FACTURAS**. Las facturas se generan en modo borrador, pudiendo ser modificadas
-antes de ser finalmente validadas (véase figura 48).
+Seleccione **FACTURA REGULAR** y pulse **CREAR BORRADOR DE FACTURA**. Las
+facturas se generan en estado **BORRADOR** y pueden modificarse antes de
+confirmarse (véase figura 48).
 
 .. figure:: figura_048.png
    :alt: Factura en estado borrador
 
-   Figura 48. Factura en estado borrador. Fuente: www.odoo.es
+   Figura 48. Factura en estado borrador. Fuente: elaboración propia a partir de
+   Odoo 19 Enterprise.
 
-En este momento, la factura, aunque en estado borrador, ya aparece en el módulo
-Contabilidad, apartado **CLIENTES**, **FACTURAS**. Se puede **EDITAR** la factura
-ajustando, por ejemplo, la **FECHA DE FACTURA**, **TÉRMINOS DE PAGO**. La cuenta
-contable asignada a la venta en este ejemplo ilustrativo es la de 101200 de
-**ACCOUNT RECEIVABLE**.
+Aunque esté en borrador, la factura ya figura en **CONTABILIDAD ‣ CLIENTES ‣
+FACTURAS**. Mientras conserve ese estado puede modificarse haciendo clic
+directamente sobre los campos —sin ningún botón de edición previo— para ajustar,
+por ejemplo, la **FECHA DE FACTURA** o los **TÉRMINOS DE PAGO**.
 
-En la pestaña **OTRA INFORMACIÓN** donde se puede asignar, entre otros datos, la
-cuenta contable del cliente para proceder a su contabilización y el tipo de
-cliente de qué se trata. En esta pestaña se puede seleccionar en el campo
-**POSICIÓN FISCAL**, la opción **RÉGIMEN NACIONAL**, si el cliente es nacional.
-Por otra parte, en el campo **CUENTA** se puede crear y editar la cuenta contable
-asociada al cliente, lo que permite llevar una gestión contable personalizada del
-mismo.
+La pestaña **OTRA INFORMACIÓN** permite asignar la **POSICIÓN FISCAL** aplicable
+al cliente —por ejemplo, **RÉGIMEN NACIONAL** si es nacional—, el vendedor
+responsable y las referencias del documento.
 
-Los códigos de cuenta de los clientes empiezan, en algunos casos en el ámbito
-español, por 430000 y son del tipo **POR COBRAR**. El tipo de **IMPUESTOS POR
-DEFECTO** es el S_IVA21, es decir, un 21 % de IVA. Cuando se realizan cambios en
-las cuentas de los clientes se debe seleccionar posteriormente la opción
-**GUARDAR** para almacenar la nueva cuenta contable asociada al cliente. La
-figura 49 muestra un ejemplo de una cuenta contable asociada a un cliente.
+La cuenta contable de cada línea aparece en la columna **CUENTA** de la pestaña
+**LÍNEAS DE FACTURA**. La cuenta del cliente, es decir, la cuenta a cobrar, se
+define en su ficha, pestaña **CONTABILIDAD**, campo **CUENTA POR COBRAR**, y
+puede crearse desde el propio desplegable con la opción **CREAR Y EDITAR**.
+
+En el ámbito español, las cuentas de clientes comienzan por 430000 y son del
+tipo **POR COBRAR**. El valor habitual del campo **IMPUESTOS POR DEFECTO** es
+S_IVA21, correspondiente a un 21 % de IVA. Recuerde almacenar cualquier cambio
+con el icono de **nube** de la barra de navegación. La figura 49 muestra un
+ejemplo de cuenta contable asociada a un cliente.
 
 .. figure:: figura_049.png
-   :alt: Datos por introducir en la nueva cuenta contable de un cliente
+   :alt: Datos de la nueva cuenta contable de un cliente
 
-   Figura 49. Datos por introducir en la nueva cuenta contable de un cliente. Fuente: www.odoo.es
+   Figura 49. Datos que deben introducirse en la nueva cuenta contable de un
+   cliente. Fuente: elaboración propia a partir de Odoo 19 Enterprise.
 
-El IVA repercutido debe mostrarse en la cuenta contable 477000 en el caso de
-España. En las figuras se muestran los datos por defecto de la base de datos de
-demostración (Código 101200–Account receivable) que difieren de los que se
-muestran cuando se abre una base de datos nueva (para un ejemplo contable
-español). Las siguientes figuras (50 y 51) muestran los datos que se deben
-introducir en las pestañas **LÍNEA DE FACTURA** y **OTRA INFORMACIÓN**.
+En España, el IVA repercutido se refleja en la cuenta 477000. Conviene advertir
+que la base de datos de demostración de Odoo emplea un plan contable genérico
+—con cuentas como la 121000, *Account Receivable*— distinto del que aparece tras
+instalar la localización española. Las figuras 50 y 51 muestran los datos que
+deben introducirse en las pestañas **LÍNEAS DE FACTURA** y **OTRA INFORMACIÓN**.
 
 .. figure:: figura_050.png
-   :alt: Datos por introducir para la creación y contabilización de la factura de un cliente: Pestaña Líneas de Factura
+   :alt: Factura de cliente: pestaña Líneas de factura
 
-   Figura 50. Datos por introducir para la creación y contabilización de la factura de un cliente: Pestaña Líneas de Factura. Fuente: www.odoo.es
+   Figura 50. Datos para la creación y contabilización de la factura de un
+   cliente: pestaña Líneas de factura. Fuente: elaboración propia a partir de
+   Odoo 19 Enterprise.
 
 .. figure:: figura_051.png
-   :alt: Datos por introducir para la creación y contabilización de la factura de un cliente: Pestaña Otra Información
+   :alt: Factura de cliente: pestaña Otra información
 
-   Figura 51. Datos por introducir para la creación y contabilización de la factura de un cliente: Pestaña Otra Información. Fuente: www.odoo.es
+   Figura 51. Datos para la creación y contabilización de la factura de un
+   cliente: pestaña Otra información. Fuente: elaboración propia a partir de
+   Odoo 19 Enterprise.
 
-Finalmente, y si todo es correcto, para crear y contabilizar la factura, se deben
-pulsar consecutivamente los botones **GUARDAR** y **VALIDAR**.
+Si todo es correcto, pulse **CONFIRMAR** para contabilizar la factura. El sistema
+le asigna entonces su número definitivo y genera de forma automática el asiento
+contable correspondiente.
 
-Tras todo el proceso, en el módulo **VENTAS**, **PEDIDOS**, **PEDIDOS**, deben
-aparecer los pedidos introducidos en estado **FACTURADO** (véase figura 52).
+Concluido el proceso, los pedidos deben figurar en **VENTAS ‣ ÓRDENES ‣ ÓRDENES**
+con el estado de facturación **FACTURADO** (véase figura 52).
 
 .. figure:: figura_052.png
    :alt: Listado de pedidos de venta
 
-   Figura 52. Listado de pedidos de venta. Fuente: www.odoo.es
+   Figura 52. Listado de pedidos de venta. Fuente: elaboración propia a partir de
+   Odoo 19 Enterprise.
 
-De la misma manera, en el módulo **CONTABILIDAD**, opción **CLIENTES**,
-**FACTURAS**, los pedidos deben aparecer como facturas en estado **ABIERTO**,
-dado que están pendiente de cobro (véase figura 53).
+De igual modo, en **CONTABILIDAD ‣ CLIENTES ‣ FACTURAS** aparecerán como
+facturas en estado **PUBLICADO** y con estado de pago **NO PAGADO**, al estar
+pendientes de cobro (véase figura 53).
 
 .. figure:: figura_053.png
    :alt: Listado de facturas de venta existentes
 
-   Figura 53. Listado de facturas de venta existentes. Fuente: www.odoo.es
+   Figura 53. Listado de facturas de venta existentes. Fuente: elaboración propia
+   a partir de Odoo 19 Enterprise.
 
-Una vez gestionada la facturación y contabilización de los pedidos de venta, se
-deben crear y contabilizar las facturas de compra. Para ello se debe pulsar en
-el módulo **COMPRA**, opción **COMPRA**, **PEDIDOS DE COMPRA**. El listado de
-pedidos puede encontrarse en el estado **PARA FACTURAR** mediante el uso de los
-filtros en la parte superior (véase figura 54).
+Gestionada la facturación de las ventas, corresponde ahora crear y contabilizar
+las facturas de compra. Abra **COMPRA ‣ ÓRDENES ‣ ÓRDENES DE COMPRA** y acote el
+listado al estado **PARA FACTURAR** mediante los filtros de la barra de búsqueda
+(véase figura 54).
 
 .. figure:: figura_054.png
-   :alt: Pedidos de compra para facturar
+   :alt: Pedidos de compra pendientes de facturar
 
-   Figura 54. Pedidos de compra para facturar. Fuente: www.odoo.es
+   Figura 54. Pedidos de compra pendientes de facturar. Fuente: elaboración
+   propia a partir de Odoo 19 Enterprise.
 
-Si se selecciona uno de estos pedidos se puede proceder a su facturación pulsando
-el botón **CREAR** para registrar la factura recibida del proveedor (véase
-figura 55).
+Seleccione uno de estos pedidos y pulse **CREAR FACTURA** para registrar la
+factura recibida del proveedor (véase figura 55).
 
 .. figure:: figura_055.png
    :alt: Registro de la factura del proveedor
 
-   Figura 55. Registro de la factura del proveedor. Fuente: www.odoo.es
+   Figura 55. Registro de la factura del proveedor. Fuente: elaboración propia a
+   partir de Odoo 19 Enterprise.
 
-En el formulario de alta de factura de un proveedor se deben introducir los datos
-del campo de **FECHA DE FACTURA** y **FECHA DE VENCIMIENTO** del pago de la
-factura del proveedor. La cuenta contable donde se contabiliza la factura de
-compra es la cuenta 600000 de **COMPRAS DE MERCADERÍAS**, y también la cuenta
-contable de **IVA SOPORTADO** de código 472000 (véase ejemplo en figura 56),
-según el plan contable que aplique en cada caso.
+En el formulario deben introducirse la **REFERENCIA DE FACTURA** —el número del
+documento emitido por el proveedor—, la **FECHA DE FACTURA** y la **FECHA DE
+VENCIMIENTO** del pago. Las cuentas implicadas son la 600000, de compras de
+mercaderías, y la 472000, de IVA soportado (véase el ejemplo de la figura 56),
+según el plan contable que resulte aplicable.
 
 .. figure:: figura_056.png
    :alt: Detalle de los datos de la factura del proveedor
 
-   Figura 56. Detalle de los datos de la factura del proveedor. Fuente: www.odoo.es
+   Figura 56. Detalle de los datos de la factura del proveedor. Fuente:
+   elaboración propia a partir de Odoo 19 Enterprise.
 
-La pestaña **OTRA INFORMACIÓN** contiene información de la cuenta contable
-asociada al proveedor. Por defecto, aparece seleccionada la cuenta contable por
-defecto en el sistema, considerando que el proveedor es una empresa de servicios.
-Si el proveedor no es de servicios se debe seleccionar otra cuenta
-**PROVEEDORES**, pulsando sobre el menú desplegable del campo **CUENTA** y
-seleccionando la opción **CREAR Y EDITAR**.
+.. note::
+   Odoo 19 Enterprise permite además digitalizar las facturas de proveedor:
+   basta con adjuntar el PDF recibido para que el sistema extraiga
+   automáticamente el proveedor, las fechas, los importes y los impuestos, datos
+   que deben revisarse antes de confirmar.
 
-En el nuevo formulario, se debe añadir el código de cuenta contable, por ejemplo
-el 400001, el nombre de la cuenta contable a la que se puede asignar el mismo que
-el nombre del proveedor de la factura que se está gestionando, y el tipo de
-cuenta contable, que en este caso es **A PAGAR**. Por último, en el campo
-**IMPUESTOS POR DEFECTO** se debe seleccionar la opción P_IVA21_BC, es decir, un
-21 % IVA SOPORTADO (OPERACIONES CORRIENTES). Tras ello, se debe seleccionar la
-opción **GUARDAR** para almacenar la nueva cuenta contable asociada al proveedor.
-La siguiente figura 57 muestra un ejemplo.
+La cuenta a pagar del proveedor se configura en su ficha, pestaña
+**CONTABILIDAD**, campo **CUENTA POR PAGAR**. Por defecto aparece seleccionada
+la cuenta genérica del sistema; si desea emplear una cuenta específica, despliegue
+el campo **CUENTA** y elija **CREAR Y EDITAR**.
+
+En el formulario que se abre, indique el código de la cuenta —por ejemplo,
+400001—, su denominación, que puede coincidir con el nombre del proveedor, y el
+tipo de cuenta, en este caso **A PAGAR**. En el campo **IMPUESTOS POR DEFECTO**
+seleccione P_IVA21_BC, correspondiente a un 21 % de IVA soportado en operaciones
+corrientes. Almacene después los cambios con el icono de nube. La figura 57
+recoge un ejemplo.
 
 .. figure:: figura_057.png
-   :alt: Datos por introducir en la cuenta contable de un proveedor
+   :alt: Datos de la cuenta contable de un proveedor
 
-   Figura 57. Datos por introducir en la cuenta contable de un proveedor. Fuente: www.odoo.es
+   Figura 57. Datos que deben introducirse en la cuenta contable de un
+   proveedor. Fuente: elaboración propia a partir de Odoo 19 Enterprise.
 
-Una vez ya creado e introducido el número de cuenta del proveedor, se le puede
-asignar una fecha de contabilización a través del campo **FECHA CONTABLE**. Si
-la fecha de contabilización es la misma que la de la factura, se debe dejar el
-campo en blanco. La figura 58 y la figura 59 muestran ejemplos de datos por
-introducir en las pestañas, **CUENTA** y **OTRA INFORMACIÓN**, para la creación
-de la factura del proveedor.
+Creada la cuenta del proveedor, puede asignarse una fecha de contabilización
+mediante el campo **FECHA CONTABLE**, disponible en la pestaña **OTRA
+INFORMACIÓN**. Si dicha fecha coincide con la de la factura, el campo debe
+dejarse en blanco. Las figuras 58 y 59 muestran los datos que deben introducirse
+en las pestañas **LÍNEAS DE FACTURA** y **OTRA INFORMACIÓN**.
 
 .. figure:: figura_058.png
-   :alt: Datos por introducir para la creación y gestión de las facturas al proveedor: Pestaña Cuenta
+   :alt: Factura de proveedor: pestaña Líneas de factura
 
-   Figura 58. Datos por introducir para la creación y gestión de las facturas al proveedor: Pestaña Cuenta. Fuente: www.odoo.es
+   Figura 58. Datos para la creación y gestión de las facturas de proveedor:
+   pestaña Líneas de factura. Fuente: elaboración propia a partir de Odoo 19
+   Enterprise.
 
 .. figure:: figura_059.png
-   :alt: Datos por introducir para la creación y gestión de las facturas al proveedor: Pestaña
+   :alt: Factura de proveedor: pestaña Otra información
 
-   Figura 59. Datos por introducir para la creación y gestión de las facturas al proveedor: Pestaña. Fuente: www.odoo.es
+   Figura 59. Datos para la creación y gestión de las facturas de proveedor:
+   pestaña Otra información. Fuente: elaboración propia a partir de Odoo 19
+   Enterprise.
 
-Si todo es correcto, se debe pulsar el botón **GUARDAR** y, tras ello, el de
-**VALIDAR** para guardar y confirmar la factura del proveedor.
+Si todo es correcto, pulse **CONFIRMAR** para contabilizar la factura del
+proveedor.
 
-En el módulo **COMPRAS**, **PEDIDOS**, deben aparecer los pedidos en estado
-**FACTURAS RECIBIDAS** (véase figura 60), utilizando de nuevo el filtro. Este
-estado hace referencia a una situación en el que el pedido ha sido facturado,
-pero que todavía está pendiente de pago.
+En **COMPRA ‣ ÓRDENES ‣ ÓRDENES DE COMPRA**, los pedidos deben aparecer con el
+estado de facturación **FACTURADO** (véase figura 60), aplicando de nuevo el
+filtro correspondiente. Este estado indica que el pedido se ha facturado pero
+sigue pendiente de pago.
 
 .. figure:: figura_060.png
    :alt: Listado de pedidos de compra
 
-   Figura 60. Listado de pedidos de compra. Fuente: www.odoo.es
+   Figura 60. Listado de pedidos de compra. Fuente: elaboración propia a partir
+   de Odoo 19 Enterprise.
 
-En el módulo **CONTABILIDAD**, opción **PROVEEDORES**, **FACTURAS**, deberían
-aparecer los pedidos como facturas en estado **ABIERTO**, pendientes de pago al
-proveedor (véase figura 61).
+En **CONTABILIDAD ‣ PROVEEDORES ‣ FACTURAS** figurarán como facturas en estado
+**PUBLICADO** y estado de pago **NO PAGADO** (véase figura 61).
 
 .. figure:: figura_061.png
    :alt: Listado de facturas de compra existentes en el sistema
 
-   Figura 61. Listado de facturas de compra existentes en el sistema. Fuente: www.odoo.es
+   Figura 61. Listado de facturas de compra existentes en el sistema. Fuente:
+   elaboración propia a partir de Odoo 19 Enterprise.
 
-En el módulo **CONTABILIDAD** se muestra un resumen con información importante
-relacionada con los aspectos contables de la empresa (véase figura 62).
+La pantalla principal de la aplicación **CONTABILIDAD** ofrece un resumen de la
+situación contable de la empresa: tarjetas de facturas de cliente y de
+proveedor, diarios bancarios y tareas pendientes de conciliación (véase figura
+62).
 
 .. figure:: figura_062.png
    :alt: Resumen de la información contable
 
-   Figura 62. Resumen de la información contable. Fuente: www.odoo.es
+   Figura 62. Resumen de la información contable. Fuente: elaboración propia a
+   partir de Odoo 19 Enterprise.
 
 Registro de cobros y pagos de facturas
 ======================================
 
-Tras haber registrado y contabilizado las facturas, tanto de venta como de
-compra, se debe proceder al cobro y pago de las mismas.
+Registradas y contabilizadas las facturas, tanto de venta como de compra,
+procede anotar su cobro y su pago.
 
-Para introducir el cobro de una factura de venta, se debe acceder al módulo de
-**CONTABILIDAD**, submenú **CLIENTES**, **FACTURAS**, se accede a la factura en
-concreto y se pulsa sobre el botón **REGISTRAR PAGO** ubicado en la parte
-superior de la pantalla (véase figura 63).
+Para registrar el cobro de una factura de venta, acceda a **CONTABILIDAD ‣
+CLIENTES ‣ FACTURAS**, abra la factura y pulse el botón **REGISTRAR PAGO** de la
+parte superior (véase figura 63).
 
 .. figure:: figura_063.png
-   :alt: Registro del pago del cliente
+   :alt: Registro del cobro al cliente
 
-   Figura 63. Registro del pago del cliente. Fuente: www.odoo.es
+   Figura 63. Registro del cobro al cliente. Fuente: elaboración propia a partir
+   de Odoo 19 Enterprise.
 
-En la nueva ventana se deben indicar los datos referentes al cobro del cliente
-como:
+En la ventana que se abre deben indicarse los datos del cobro:
 
-* **DIARIO DE PAGO**: espacio donde registrar el ingreso percibido del cliente
-  por la venta. Las opciones son **BANCO**, para indicar que se cobra por medio
-  del banco; o **EFECTIVO** para indicar que se cobra en efectivo.
-* **CANTIDAD A PAGAR**: importe que abona el cliente en el cobro.
-* **FECHA DE PAGO**: fecha en la que se efectúa el cobro.
-* **CONCEPTO**: código de la factura que se está cobrando.
+* **DIARIO**: registro donde se anota el ingreso. Las opciones habituales son
+  **BANCO**, si el cobro se recibe por vía bancaria, o **EFECTIVO**.
+* **MÉTODO DE PAGO**: forma concreta empleada, ya sea manual, transferencia u
+  otra.
+* **IMPORTE**: cuantía que abona el cliente.
+* **FECHA DE PAGO**: fecha en que se efectúa el cobro.
+* **CONCEPTO** (*memo*): referencia de la factura que se cobra. Se rellena
+  automáticamente con la del documento.
 
-La figura 64 presenta un ejemplo de formulario de registro de cobros de facturas.
+La figura 64 presenta un ejemplo de formulario de registro de cobros.
 
 .. figure:: figura_064.png
    :alt: Formulario de registro de cobros de facturas
 
-   Figura 64. Formulario de registro de cobros de facturas. Fuente: www.odoo.es
+   Figura 64. Formulario de registro de cobros de facturas. Fuente: elaboración
+   propia a partir de Odoo 19 Enterprise.
 
-Una vez verificados los anteriores conceptos se debe seleccionar la opción
-**VALIDAR** para registrar el cobro de la factura. En el módulo de
-**CONTABILIDAD**, **CLIENTES**, **FACTURAS**, se puede comprobar que la factura
-ya se encuentra en estado **PAGADO** (véase figura 65).
+Comprobados los datos, pulse **CREAR PAGO**. En **CONTABILIDAD ‣ CLIENTES ‣
+FACTURAS** podrá verificar que la factura presenta ya el estado de pago
+**PAGADO** (véase figura 65).
 
 .. figure:: figura_065.png
    :alt: Listado de facturas de cliente
 
-   Figura 65. Listado de facturas de cliente. Fuente: www.odoo.es
+   Figura 65. Listado de facturas de cliente. Fuente: elaboración propia a partir
+   de Odoo 19 Enterprise.
 
-Para introducir el pago de una factura de compra a un proveedor, se debe acceder
-al módulo de **CONTABILIDAD**, **PROVEEDORES**, **FACTURAS**. Seleccionando una
-factura pendiente de pago se debe pulsar sobre el botón **REGISTRAR PAGO**,
-ubicado en la parte superior izquierda de la pantalla (véase figura 66).
+.. note::
+   El registro del pago genera un asiento en una cuenta puente de pagos
+   pendientes. El circuito contable no queda cerrado hasta que ese pago se
+   **concilia** con el movimiento correspondiente del extracto bancario, tarea
+   que se realiza desde **CONTABILIDAD ‣ CONTABILIDAD ‣ CONCILIACIÓN**.
+
+Para registrar el pago de una factura de compra, acceda a **CONTABILIDAD ‣
+PROVEEDORES ‣ FACTURAS**, seleccione una factura pendiente y pulse **REGISTRAR
+PAGO** en la parte superior izquierda (véase figura 66).
 
 .. figure:: figura_066.png
-   :alt: Registro del pago
+   :alt: Registro del pago al proveedor
 
-   Figura 66. Registro del pago. Fuente: www.odoo.es
+   Figura 66. Registro del pago al proveedor. Fuente: elaboración propia a
+   partir de Odoo 19 Enterprise.
 
-Se deberán indicar los datos referentes al pago al proveedor como:
+Los datos que deben indicarse son:
 
-* **DIARIO DE PAGO**: indica el origen de donde procede el pago al proveedor.
-  Las opciones son **BANCO**, para indicar que se paga por medio del banco; o
-  **EFECTIVO** para indicar que se paga en efectivo.
-* **CANTIDAD A PAGAR**: importe que se abona al proveedor en el pago.
-* **FECHA DE PAGO**: fecha en la que se efectúa el pago.
-* **CONCEPTO** (o **CIRCULAR**): código de la factura que se está pagando.
+* **DIARIO**: origen de los fondos con los que se paga. Las opciones habituales
+  son **BANCO** y **EFECTIVO**.
+* **MÉTODO DE PAGO**: forma concreta empleada.
+* **IMPORTE**: cuantía abonada al proveedor.
+* **FECHA DE PAGO**: fecha en que se efectúa el pago.
+* **CONCEPTO** (*memo*): referencia de la factura que se paga.
 
-Una vez revisados los campos, se debe pulsar sobre **VALIDAR** para registrar el
-pago de la factura (véase figura 67).
+Revisados los campos, pulse **CREAR PAGO** para registrar la operación (véase
+figura 67).
 
 .. figure:: figura_067.png
    :alt: Formulario de registro de pagos de facturas
 
-   Figura 67. Formulario de registro de pagos de facturas. Fuente: www.odoo.es
+   Figura 67. Formulario de registro de pagos de facturas. Fuente: elaboración
+   propia a partir de Odoo 19 Enterprise.
 
-En el módulo **CONTABILIDAD**, submenú **PROVEEDORES**, **FACTURAS**, se puede
-comprobar que la factura ya se encuentra en estado **PAGADO**, tal y como se
-muestra en la figura 68.
+En **CONTABILIDAD ‣ PROVEEDORES ‣ FACTURAS** podrá comprobar que la factura
+presenta el estado de pago **PAGADO**, tal y como muestra la figura 68.
 
 .. figure:: figura_068.png
-   :alt: Listado de facturas del proveedor
+   :alt: Listado de facturas de proveedor
 
-   Figura 68. Listado de facturas del proveedor. Fuente: www.odoo.es
+   Figura 68. Listado de facturas de proveedor. Fuente: elaboración propia a
+   partir de Odoo 19 Enterprise.
 
-En la pantalla de resumen, tras pulsar en el módulo **CONTABILIDAD**, los datos
-deben actualizarse con los nuevos cobros y pagos (véase figura 69).
+La pantalla principal de **CONTABILIDAD** reflejará entonces los nuevos cobros y
+pagos (véase figura 69).
 
 .. figure:: figura_069.png
    :alt: Resumen de la información contable
 
-   Figura 69. Resumen de la información contable. Fuente: www.odoo.es
+   Figura 69. Resumen de la información contable actualizado. Fuente:
+   elaboración propia a partir de Odoo 19 Enterprise.
 
-Dentro de este módulo de **CONTABILIDAD**, también se puede acceder a los
-**ASIENTOS CONTABLES** a través del menú **CONTABILIDAD** y, tras desactivar el
-filtro mediante el botón con forma de «x» situado en la parte superior derecha
-(véase figura 70), se puede acceder a los asientos contables creados
-automáticamente al registrar las facturas de venta/compra y los cobros/pagos
-(véase figura 71). Al pulsar sobre cada uno de los **ASIENTOS CONTABLES**, se
-accede al detalle de los mismos.
+Desde esta misma aplicación puede accederse a los **ASIENTOS CONTABLES** a través
+de **CONTABILIDAD ‣ ASIENTOS CONTABLES**. Tras desactivar los filtros
+predefinidos mediante el aspa (✕) que acompaña a cada uno en la barra de
+búsqueda (véase figura 70), se muestran los asientos creados automáticamente al
+registrar las facturas y los cobros y pagos (véase figura 71). Al pulsar sobre
+cualquiera de ellos se accede a su detalle.
 
 .. figure:: figura_070.png
    :alt: Desactivación del filtro predefinido
 
-   Figura 70. Desactivación del filtro predefinido. Fuente: www.odoo.es
+   Figura 70. Desactivación del filtro predefinido. Fuente: elaboración propia a
+   partir de Odoo 19 Enterprise.
 
 .. figure:: figura_071.png
    :alt: Listado de asientos contables creados automáticamente
 
-   Figura 71. Listado de asientos contables creados automáticamente. Fuente: www.odoo.es
+   Figura 71. Listado de asientos contables creados automáticamente. Fuente:
+   elaboración propia a partir de Odoo 19 Enterprise.
 
 Alta de asientos contables
 ==========================
 
-Complementariamente al registro y contabilización de facturas, así como de sus
-pagos y cobros, se deben dar de alta asientos contables vinculados a actividades
-diversas.
+Además de las facturas y de sus cobros y pagos, es necesario dar de alta
+asientos contables vinculados a otras actividades.
 
-Para proceder con el alta de un asiento contable, se debe acceder al módulo de
-**CONTABILIDAD**, opción **ASIENTOS CONTABLES** del menú **CONTABILIDAD** y
-pulsar el botón **CREAR** (véase figura 72).
+Para ello, acceda a **CONTABILIDAD ‣ CONTABILIDAD ‣ ASIENTOS CONTABLES** y pulse
+**NUEVO** (véase figura 72).
 
 .. figure:: figura_072.png
    :alt: Creación de un asiento contable
 
-   Figura 72. Creación de un asiento contable. Fuente: www.odoo.es
+   Figura 72. Creación de un asiento contable. Fuente: elaboración propia a
+   partir de Odoo 19 Enterprise.
 
-Una vez en el formulario de alta del asiento contable, se procede a introducir
-los datos relacionados con el mismo. El primer campo por introducir es el de
-**DIARIO**. En este caso, se deja sin modificaciones, en la opción **OPERACIONES
-VARIAS (EUR)**. En el campo **FECHA**, se debe introducir la fecha del pago. En
-el campo **REFERENCIA** se incluye una descripción del asiento.
+El primer campo que debe cumplimentarse es el **DIARIO**, que en este caso se
+deja en la opción **OPERACIONES VARIAS**. En **FECHA CONTABLE** se introduce la
+fecha del asiento y en **REFERENCIA**, una descripción del mismo.
 
-Seleccionando el enlace con el texto **AÑADIR REGISTRO** de la parte inferior,
-se añaden los diferentes apuntes contables vinculados con el asiento (véase
-figura 73).
+El enlace **AGREGAR UNA LÍNEA**, situado en la parte inferior, permite añadir los
+apuntes que componen el asiento, indicando en cada uno la cuenta, el concepto y
+los importes de las columnas **DEBE** y **HABER** (véase figura 73).
 
 .. figure:: figura_073.png
    :alt: Introducción de un apunte contable
 
-   Figura 73. Introducción de un apunte contable. Fuente: www.odoo.es
+   Figura 73. Introducción de un apunte contable. Fuente: elaboración propia a
+   partir de Odoo 19 Enterprise.
 
-Cuando el asiento está cuadrado, y la suma del Debe coincide con la del Haber se
-puede proceder a su guardado y contabilización. Para ello, se debe seleccionar en
-primer lugar el botón **GUARDAR** ubicado en la parte superior y,
-posteriormente, el botón **CONTABILIZAR** (o **PUBLICAR**) (véase figura 74).
+Cuando el asiento está cuadrado —es decir, cuando la suma del Debe coincide con
+la del Haber— puede procederse a su guardado y contabilización. Pulse primero el
+icono de **nube** de la barra de navegación y, a continuación, el botón
+**PUBLICAR**, denominado **CONTABILIZAR** o **ASENTAR** en algunas traducciones
+(véase figura 74).
 
 .. figure:: figura_074.png
    :alt: Guardado y contabilización en el formulario de alta de asientos contables
 
-   Figura 74. Guardado y contabilización en el formulario de alta de asientos contables. Fuente: www.odoo.es
+   Figura 74. Guardado y contabilización en el formulario de alta de asientos
+   contables. Fuente: elaboración propia a partir de Odoo 19 Enterprise.
 
-Una vez contabilizado, el apunte contable queda registrado en el sistema. En
-caso de que el asiento no esté cuadrado, el sistema informa de este hecho.
+Una vez contabilizado, el asiento queda registrado y su estado pasa a
+**PUBLICADO**. Si no estuviera cuadrado, el sistema lo advierte e impide su
+publicación.
 
 Consulta de estados contables
 =============================
 
-Lo primero es visualizar el **LIBRO DIARIO DE LA EMPRESA**, es decir, el listado
-de asientos contables por fecha. Para ello, se debe acceder al módulo
-**CONTABILIDAD** y pulsar en la opción **ASIENTOS CONTABLES**, deshabilitando el
-filtro que aparece por defecto que solo muestra los asientos contables vinculados
-a **OPERACIONES VARIAS** (véase figura 75).
+El primer estado que conviene consultar es el **LIBRO DIARIO**, es decir, la
+relación cronológica de asientos contables. Acceda a **CONTABILIDAD ‣
+CONTABILIDAD ‣ ASIENTOS CONTABLES** y desactive los filtros que se aplican por
+defecto (véase figura 75).
 
 .. figure:: figura_075.png
-   :alt: Filtro para eliminar en el listado de asientos contables
+   :alt: Filtro que debe eliminarse en el listado de asientos contables
 
-   Figura 75. Filtro para eliminar en el listado de asientos contables. Fuente: www.odoo.es
+   Figura 75. Filtro que debe eliminarse en el listado de asientos contables.
+   Fuente: elaboración propia a partir de Odoo 19 Enterprise.
 
-Tras eliminar el filtro, se puede visualizar el listado de asientos contables que
-se han registrado en el sistema. Pulsando sobre cualquier de ellos se pueden
-visualizar los apuntes contables que conforman el asiento.
+Retirados los filtros, se muestra el conjunto de asientos registrados. Al pulsar
+sobre cualquiera de ellos pueden consultarse los apuntes que lo componen.
 
-De la misma manera que se consulta el **LIBRO DIARIO**, se puede también
-consultar el **LIBRO MAYOR** de la empresa, el cual muestra los apuntes en el
-Debe y Haber de cada cuenta contable registrados en el sistema y su saldo. Para
-ello se debe acceder al módulo **CONTABILIDAD**, submenú **INFORMES**, opción
-**LIBRO MAYOR**. Tras seleccionar la opción señalada, se muestra el informe
-correspondiente. Se pueden modificar los datos visibles según las preferencias.
+.. important::
+   Los informes financieros de Odoo 19 Enterprise son **informes dinámicos**. A
+   diferencia de lo que ocurría en versiones anteriores, no existe un formulario
+   previo de configuración con un botón **IMPRIMIR**: el informe se abre
+   directamente en pantalla y se ajusta mediante la **barra de opciones**
+   situada en su parte superior. Los saldos son desplegables —al pulsar sobre
+   una cuenta se muestran sus apuntes— y la exportación se realiza con los
+   botones **PDF** y **XLSX** de la esquina superior derecha.
+
+Del mismo modo que el Libro Diario, puede consultarse el **LIBRO MAYOR**, que
+recoge los apuntes del Debe y del Haber de cada cuenta contable junto con su
+saldo. Acceda a **CONTABILIDAD ‣ REPORTES ‣ LIBRO MAYOR**: el informe se muestra
+directamente y puede configurarse desde la barra de opciones superior (véase
+figura 76).
 
 .. figure:: figura_076.png
-   :alt: Formulario de configuración del informe del Libro Mayor
+   :alt: Barra de opciones del informe del Libro Mayor
 
-   Figura 76. Formulario de configuración del informe del Libro Mayor. Fuente: www.odoo.es
+   Figura 76. Barra de opciones del informe del Libro Mayor. Fuente: elaboración
+   propia a partir de Odoo 19 Enterprise.
 
-Las opciones que se incluyen este formulario son las siguientes:
+Dicha barra incluye las siguientes opciones:
 
-* **MOVIMIENTOS DESTINO**: permite elegir entre mostrar solo los asientos
-  contabilizados o mostrar todos los asientos, estén o no contabilizados.
-* **ORDENAR POR**: permite elegir el orden en el que se muestran los apuntes.
-* **MOSTRAR CUENTAS**: permite seleccionar las cuentas que se muestran. Se
-  dispone de tres opciones diferentes para seleccionar: **TODAS LAS CUENTAS**,
-  **SOLO LAS QUE TIENEN MOVIMIENTOS** o **LAS QUE TIENEN SALDO DISTINTO DE
-  CERO**.
-* **INCLUIR SALDO INICIAL**: permite indicar al sistema que incluya el saldo
-  inicial de cada cuenta en la fecha de inicio.
-* **FECHA DE INICIO**: fecha a partir de la cual se seleccionan los apuntes que
-  se van a mostrar en el Libro Mayor.
-* **FECHA FINALIZACIÓN**: fecha hasta la cual se seleccionan los apuntes que se
-  van a mostrar en el Libro Mayor.
-* **DIARIOS**: diarios que se seleccionan para mostrar en el Libro Mayor. Por
-  defecto están todos. Se debe recordar que un diario agrupa un número concreto
+* **PERIODO**: selector de fechas que permite elegir un ejercicio, un trimestre,
+  un mes o un intervalo personalizado.
+* **COMPARACIÓN**: añade columnas con periodos anteriores para observar la
+  evolución de los saldos.
+* **DIARIOS**: permite restringir el informe a determinados diarios. Por defecto
+  se incluyen todos. Conviene recordar que un diario agrupa un conjunto concreto
   de cuentas contables.
+* **OPCIONES**: menú que reúne, entre otros ajustes, **SOLO ASIENTOS
+  PUBLICADOS** —frente a incluir también los borradores—, **CUENTAS SIN
+  MOVIMIENTOS** y **DESGLOSE POR MES**.
 
-Al pulsar el botón **IMPRIMIR** se genera un archivo PDF, donde, tras abrirlo
-con un lector de archivos PDF, se puede ver el Libro Mayor. La primera página del
-documento obtenido del ejemplo se observa en la figura 77.
+Los botones **PDF** y **XLSX** generan el archivo correspondiente. La primera
+página del documento obtenido en el ejemplo se recoge en la figura 77.
 
 .. figure:: figura_077.png
    :alt: Informe del Libro Mayor
 
-   Figura 77. Informe del Libro Mayor. Fuente: www.odoo.es
+   Figura 77. Informe del Libro Mayor. Fuente: elaboración propia a partir de
+   Odoo 19 Enterprise.
 
-El informe, que consta de tres páginas, muestra el listado de cuentas contables
-junto con los apuntes contabilizados en cada una de ellas durante el período de
-fechas seleccionado y sus saldos.
+El informe relaciona las cuentas contables con los apuntes contabilizados en
+cada una durante el periodo seleccionado, así como sus saldos.
 
-Junto con el Libro Mayor, se puede obtener el informe del **BALANCE DE
-COMPROBACIÓN O DE SUMAS Y SALDOS**. Este informe, al que se accede desde el
-módulo **CONTABILIDAD** a través de la opción que está justo debajo de la del
-**LIBRO MAYOR** en el menú **CONTABILIDAD**, permite obtener un listado de las
-cuentas contables con la suma de saldos en el Debe y el Haber, así como el saldo
-pendiente en cada una de ellas.
+Junto al Libro Mayor puede obtenerse el **BALANCE DE COMPROBACIÓN**, o de sumas
+y saldos, disponible en **CONTABILIDAD ‣ REPORTES ‣ BALANCE DE COMPROBACIÓN**.
+Este informe presenta las cuentas contables con la suma de sus saldos deudores y
+acreedores, así como el saldo pendiente de cada una.
 
-Tras seleccionar la opción **BALANCE DE COMPROBACIÓN O DE SUMAS Y SALDOS**, y al
-igual que en Libro Mayor, se pueden seleccionar una serie de parámetros para la
-configuración del informe. Los campos disponibles son:
-
-* **MOVIMIENTOS DESTINO**: permite elegir entre mostrar solo los asientos
-  contabilizados o mostrar todos los asientos, estén o no contabilizados.
-* **MOSTRAR CUENTAS**: permite seleccionar las cuentas que se mostrarán. Se
-  dispone de tres opciones diferentes para seleccionar: **TODAS LAS CUENTAS**,
-  **SOLO LAS QUE TIENEN MOVIMIENTOS** o **LAS QUE TIENEN SALDO DISTINTO DE
-  CERO**.
-* **FECHA DE INICIO**: fecha desde la cual se seleccionan los apuntes que se van
-  a mostrar en el Balance de Comprobación.
-* **FECHA FINALIZACIÓN**: fecha hasta la cual se seleccionan los apuntes que se
-  van a incluir en el Balance de Comprobación.
-
-Al pulsar el botón **IMPRIMIR** se genera un archivo PDF, donde, tras abrirlo
-con un lector de archivos PDF, se puede obtener el Balance de Comprobación
-(véase figura 78).
+Sus parámetros se ajustan desde la barra de opciones, igual que en el Libro
+Mayor: periodo, comparación, diarios y visualización de cuentas sin
+movimientos. Los botones **PDF** y **XLSX** permiten exportarlo (véase figura
+78).
 
 .. figure:: figura_078.png
    :alt: Balance de Comprobación
 
-   Figura 78. Balance de Comprobación. Fuente: www.odoo.es
+   Figura 78. Balance de Comprobación. Fuente: elaboración propia a partir de
+   Odoo 19 Enterprise.
 
-Para obtener el informe del **BALANCE DE SITUACIÓN** de la empresa se debe
-acceder a la opción **BALANCE DE SITUACIÓN**, que está en el menú
-**CONTABILIDAD** debajo de la opción **BALANCE DE COMPROBACIÓN**.
+El **BALANCE DE SITUACIÓN** —denominado *Balance general* en algunas
+traducciones— se encuentra en **CONTABILIDAD ‣ REPORTES ‣ BALANCE DE
+SITUACIÓN**. Sus opciones son:
 
-Tras pulsar en dicha opción, y al igual que en los informes anteriores, se puede
-configurar su información visible. Las opciones disponibles son:
+* **PERIODO**: fecha a la que se refiere el balance.
+* **COMPARACIÓN**: incorpora columnas con los datos de ejercicios o periodos
+  anteriores, junto con la variación en importe y en porcentaje.
+* **OPCIONES ‣ SOLO ASIENTOS PUBLICADOS**: permite mostrar únicamente los
+  asientos contabilizados o incluir también los que están en borrador.
+* **OPCIONES ‣ MOSTRAR COLUMNAS DEBE/HABER**: determina si dichas columnas
+  aparecen en el informe.
+* **JERARQUÍA**: agrupa las cuentas según los grupos definidos en el plan
+  contable.
 
-* **INFORMES FINANCIEROS**: permite seleccionar los informes financieros que se
-  quieren mostrar. De forma preconfigurada aparecen el Balance de Situación y el
-  informe de Ganancias y Pérdidas.
-* **MOVIMIENTOS DESTINO**: permite elegir en el informe entre mostrar solo los
-  asientos contabilizados o mostrar todos los asientos, estén o no contabilizados.
-* **HABILITAR COMPARACIÓN**: permite incluir una nueva columna en el informe
-  donde muestra los datos filtrados según otras características, por ejemplo,
-  otro rango de fechas diferentes al general del informe.
-* **MOSTRAR COLUMNAS DEBE/HABER**: permite indicar si se desean incluir o no las
-  columnas Debe/Haber en el informe. En caso incluirlas, en lugar de mostrar solo
-  el saldo pendiente en cada cuenta, se mostrarían desglosados los saldos del
-  Debe y del Haber de las mismas.
-* **FECHA DE INICIO**: fecha a partir de la cual se seleccionan los apuntes que
-  se van a incluir en el Balance de Situación.
-* **FECHA FINALIZACIÓN**: fecha hasta la cual se seleccionan los apuntes que se
-  van a incluir en el Balance de Situación.
-
-Una vez seleccionadas las opciones se debe pulsar sobre el botón **IMPRIMIR**.
-Tras ello se genera un archivo PDF, donde se accede al Balance de Situación
-(véase figura 79).
+Las líneas del informe son desplegables: al pulsar sobre una masa patrimonial se
+descompone en sus epígrafes y, finalmente, en los apuntes individuales.
+Configurado el informe, los botones **PDF** y **XLSX** permiten exportarlo (véase
+figura 79).
 
 .. figure:: figura_079.png
    :alt: Balance de Situación
 
-   Figura 79. Balance de Situación. Fuente: www.odoo.es
+   Figura 79. Balance de Situación. Fuente: elaboración propia a partir de Odoo
+   19 Enterprise.
 
-Por último, se puede obtener el informe de **GANANCIAS Y PÉRDIDAS** de la
-empresa. Para ello, se accede al menú **CONTABILIDAD**, opción **GANACIAS Y
-PÉRDIDAS**. Tras pulsar en dicha opción, y al igual que en los informes
-anteriores, se puede configurar la información por mostrar en el mismo. Las
-opciones disponibles son exactamente las mismas que el informe anterior del
-Balance de Situación. Tras introducir las opciones deseadas, se pulsa el botón
-**IMPRIMIR**, que genera un archivo PDF con el correspondiente Informe de
-Pérdidas y Ganancias (véase figura 80).
+Por último, el informe de **PÉRDIDAS Y GANANCIAS** —*Estado de resultados* en
+algunas traducciones— se obtiene en **CONTABILIDAD ‣ REPORTES ‣ PÉRDIDAS Y
+GANANCIAS**. Sus opciones coinciden con las del Balance de Situación. Una vez
+ajustadas, los botones **PDF** y **XLSX** generan el documento (véase figura
+80).
 
 .. figure:: figura_080.png
    :alt: Informe de Pérdidas y Ganancias
 
-   Figura 80. Informe de Pérdidas y Ganancias. Fuente: www.odoo.es
+   Figura 80. Informe de Pérdidas y Ganancias. Fuente: elaboración propia a
+   partir de Odoo 19 Enterprise.
+
+.. note::
+   El menú **REPORTES** de Odoo 19 Enterprise incluye otros informes de interés
+   para la práctica contable española, como la **DECLARACIÓN DE IMPUESTOS**
+   —modelo de IVA—, el **LIBRO DE IVA**, los informes de **ANTIGÜEDAD DE CUENTAS
+   POR COBRAR** y **POR PAGAR**, y el **ESTADO DE FLUJOS DE EFECTIVO**.
