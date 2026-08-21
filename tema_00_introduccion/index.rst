@@ -19,7 +19,7 @@ gestión de productos, clientes y proveedores; la de presupuestos, pedidos y
 órdenes de producción; la contable; y la de las relaciones con los clientes.
 
 Ediciones Community y Enterprise
-================================
+--------------------------------
 
 Odoo se distribuye en dos ediciones. La edición **Community** es software libre
 —licencia LGPLv3— y cubre la funcionalidad esencial. La edición **Enterprise**,
@@ -55,7 +55,7 @@ Entre las ventajas de Odoo destacan las siguientes (Forés, Ferrer y Fernández,
   gratuitos de consulta.
 
 Cambios de interfaz respecto a versiones anteriores
-===================================================
+---------------------------------------------------
 
 Quien haya trabajado con versiones anteriores de Odoo —la 13 o anteriores— debe
 tener presentes los cambios que recoge la tabla siguiente, pues afectan a
