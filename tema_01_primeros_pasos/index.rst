@@ -32,7 +32,8 @@ La interfaz de Odoo 19 se compone de tres zonas:
    ``Alt`` + ``S``.
 
 Introducción de los datos de la empresa
-=======================================
+---------------------------------------
+
 
 Para introducir o modificar los datos básicos de su compañía, abra el selector de
 aplicaciones y seleccione **AJUSTES**. Después, en el menú superior, elija
