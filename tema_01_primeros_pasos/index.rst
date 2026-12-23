@@ -51,7 +51,7 @@ lápiz que aparece sobre él, lo que permite cargar el archivo deseado.
 Una vez ajustados los apartados necesarios, pulse el icono de **nube** de la
 barra de navegación para almacenar los cambios.
 
-.. figure:: figura_001.png
+.. figure:: companie.png
    :alt: Formulario de edición de empresas
 
    Figura 1. Formulario de edición de empresas. Fuente: elaboración propia a
