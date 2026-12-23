@@ -5,55 +5,53 @@ Retenciones
 Retención de cliente
 ~~~~~~~~~~~~~~~~~~~~
 
-El :guilabel:`Retención cliente` es un documento no electrónico para su empresa, este documento es
-emitido por el cliente para aplicar una retención a la venta.
+La retención de cliente la emite el cliente sobre una venta, por lo que en Odoo solo se registra: no se envía al
+SRI.
 
-Es necesario disponer de una factura validada (contabilizada) para poder registrar una retención de cliente. En
-la factura hay un botón llamado :guilabel:`Add Withhold`, haga clic en este botón para ser dirigido
-haga clic en este botón para acceder al formulario :guilabel:`Retención de cliente` y, a continuación, complete la siguiente información:
+Para registrarla necesita una factura de cliente registrada. Ábrala, haga clic en :guilabel:`Agregar retención` y
+complete la siguiente información:
 
-- :guilabel:`Número de documento`: escriba el número de retención.
-- :guilabel:`Líneas de Retención`: seleccione los impuestos que retiene el cliente.
+- :guilabel:`Fecha`: fecha de la retención.
+- :guilabel:`Diario`: diario de retenciones de clientes.
+- :guilabel:`Número del Documento`: número de la retención que emitió el cliente.
+- :guilabel:`Líneas de la retención`: seleccione los impuestos que retiene el cliente.
 
-Antes de validar la retención, revise que los importes de cada impuesto coincidan con los del documento original.
-documento.
+Antes de hacer clic en :guilabel:`Crear y publicar`, revise que la base y el monto de cada impuesto coincidan con
+los del documento original.
 
 .. image:: ecuador/retencion-cliente.png
    :align: center
-   :alt: Retención al cliente para Ecuador.
-
+   :alt: Asistente de retención de cliente.
 
 
 Retención de proveedor
 ~~~~~~~~~~~~~~~~~~~~~~
 
-La :guilabel:`Retención de compras` es un documento electrónico que, una vez validado, se envía al SRI.
+La retención de compra es un documento electrónico que, una vez publicado, se envía al SRI.
 
-Es necesario disponer de una factura en estado validado para poder registrar una :guilabel:`Purchase
-de compras`. En la factura, hay un botón llamado :guilabel:`Añadir Retención`, haga clic en este botón
-para acceder al formulario :guilabel:`Withholding` y rellene los siguientes datos:
+Para registrarla necesita una factura de proveedor registrada. Ábrala, haga clic en :guilabel:`Agregar retención` y
+complete la siguiente información:
 
-- :guilabel:`Número de documento`: escriba el número de documento (secuencia), sólo tendrá que hacerlo
-  sólo tendrá que hacerlo una vez, la secuencia se asignará automáticamente para los siguientes documentos.
-- :guilabel:`Líneas de retención`: Los impuestos aparecen automáticamente según la configuración de
-  productos y proveedores, debe revisar si los impuestos y el soporte fiscal son correctos, y, si no es
-  no es correcto, puede editar y seleccionar los impuestos y soporte fiscal correctos.
+- :guilabel:`Diario`: diario de retenciones de compra.
+- :guilabel:`Número del Documento`: escriba el número solo la primera vez; la secuencia se asigna
+  automáticamente en los siguientes documentos.
+- :guilabel:`Líneas de la retención`: los impuestos aparecen según la configuración del producto y del proveedor.
+  Revise el impuesto y el :guilabel:`Sustento Tributario` y corríjalos si es necesario.
 
-Una vez revisada la información puede validar la :guilabel:`Retención`.
+Una vez revisada la información, haga clic en :guilabel:`Crear y publicar`.
 
 .. image:: ecuador/compra-retencion.png
    :align: center
-   :alt: Retención de compras para Ecuador.
+   :alt: Asistente de retención de compra.
 
-.. nota::
-   No se puede cambiar el soporte de impuestos por uno que no se haya incluido en la configuración de los impuestos
-   utilizados en la :guilabel:`Factura Proveedor`. Para ello, vaya al impuesto aplicado en la :guilabel:`Factura de proveedor
-   y cambie allí el :guilabel:`Soporte fiscal`.
+.. note::
+   Solo puede usar un sustento tributario incluido en los impuestos de la factura de proveedor. Para usar otro,
+   cambie el :guilabel:`Sustento Tributario` en la configuración del impuesto aplicado en la factura.
 
-Una retención puede dividirse en dos o más líneas, esto dependerá de si se aplican dos o más
-porcentajes de retención.
+Una retención puede dividirse en dos o más líneas si se aplican varios porcentajes.
 
-.. example::
-   El sistema le propone una retención de IVA del 30% con soporte fiscal 01, usted puede añadir su retención de IVA del
-   retención del 70% en una nueva línea con el mismo soporte fiscal, el sistema se lo permitirá siempre y cuando
-   el total de las bases coincida con el total de la :guilabel:`Factura Proveedor`.
+.. admonition:: Ejemplo
+
+   Si el sistema propone una retención de IVA del 30 % con sustento tributario 01, puede agregar en una línea
+   nueva una retención del 70 % con el mismo sustento, siempre que la suma de las bases coincida con el total de
+   la factura de proveedor.

@@ -1,60 +1,61 @@
-LIQUIDACION DE COMPRAS
-######################
+Liquidaciones de compra
+#######################
 
-When using Purchase Liquidations, a specific journal must be created, go to
-:menuselection:`Accounting --> Configuration --> Accounting:  Journals` and configure the following
-information:
+Diario de liquidaciones
+~~~~~~~~~~~~~~~~~~~~~~~
 
-- :guilabel:`Journal Name`: in this format `[Emission Entity]-[Emission Point] [Document Type]`, for
-  example: `001-001 Withhold`.
-- :guilabel:`Type`: refers to the type of journal, select `Miscellaneous`.
-- :guilabel:`Purchase Liquidations`: check the checkbox to enable purchase liquidations.
-- :guilabel:`Use Documents?`: this checkbox is automatically checked, leave it checked.
-- :guilabel:`Emission Entity`: configure the establishment number.
-- :guilabel:`Emission Point`: configure the printer point.
-- :guilabel:`Emission address`: configure the address of the establishment.
-- :guilabel:`Short Code`: This is the unique code for the sequence of accounting entries, enter a
-  unique 5-digit code, for example: `RT001`
+Para emitir liquidaciones de compra debe crear un diario específico. Vaya a :menuselection:`Contabilidad -->
+Configuración --> Diarios` y configure la siguiente información:
+
+- :guilabel:`Nombre del diario`: en el formato `[Entidad emisora]-[Punto de emisión] [Tipo de documento]`, por
+  ejemplo `001-001 Liquidaciones de Compra`.
+- :guilabel:`Tipo`: seleccione `Compras`.
+- :guilabel:`Liquidaciones de Compra`: marque la casilla.
+- :guilabel:`Usa Documentos?`: déjela marcada.
+- :guilabel:`Entidad emisora`: número del establecimiento.
+- :guilabel:`Punto de emisión`: número del punto de emisión.
+- :guilabel:`Dirección de emisiones`: dirección del establecimiento.
+- :guilabel:`Prefijo de secuencia`: código único para la secuencia de los asientos contables, por ejemplo
+  `LIQCO`.
 
 .. image:: ecuador/purchase-liqudations.png
    :align: center
-   :alt: Configuring purchase liquidations for Ecuador electronic document type of Withholding.
+   :alt: Diario de liquidaciones de compra.
 
 .. note::
-   In the :guilabel:`Advanced Settings` tab, check the :guilabel:`Electronic Invoicing` checkbox to
-   enable the sending of electronic invoicing for the withholding.
+   En la pestaña :guilabel:`Ajustes avanzados`, marque `Ecuadorian Edi Format` en :guilabel:`Facturación
+   electrónica` para habilitar el envío al SRI.
 
 
-Purchase liquidation
-~~~~~~~~~~~~~~~~~~~~
+Emitir una liquidación de compra
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The :guilabel:`Purchase liquidation` is an electronic document that, when validated, is sent to SRI.
+La liquidación de compra es un documento electrónico que, una vez confirmado, se envía al SRI.
 
-Companies issue this type of electronic document when they purchase, and the vendor does not issue
-an invoice due to one or more of the following cases:
+Las empresas la emiten cuando realizan una compra y el proveedor no entrega factura por alguno de estos casos:
 
-- Services were provided by non-residents of Ecuador.
-- Services provided by foreign companies without residency or establishment in Ecuador.
-- Purchase of goods or services from natural persons not registered with a RUC, who due to their
-  cultural level or hardiness are not able to issue sales receipts or customer invoices.
-- Reimbursement for the purchase of goods or services to employees in a dependency relationship
-  (full-time employee).
-- Services provided by members of collegiate bodies for the exercise of their function.
+- Servicios prestados por personas no residentes en Ecuador.
+- Servicios prestados por sociedades extranjeras sin domicilio ni establecimiento en Ecuador.
+- Compra de bienes o servicios a personas naturales no inscritas en el RUC que, por su nivel cultural o
+  rusticidad, no pueden emitir comprobantes de venta.
+- Reembolso de compras de bienes o servicios a empleados en relación de dependencia.
+- Servicios prestados por miembros de cuerpos colegiados en el ejercicio de su función.
 
-These types of electronic documents can be created from the :guilabel:`Purchase Order` or manually
-from the :guilabel:`Vendor Bills` form view. It must contain the following data:
+Puede crearla desde un pedido de compra o manualmente en :menuselection:`Contabilidad --> Proveedores -->
+Facturas`. Debe contener los siguientes datos:
 
-- :guilabel:`Vendor`: type the vendor's information.
-- :guilabel:`Journal`: select the journal for the :guilabel:`Purchase Liquidation` with the correct
-  printer point.
-- :guilabel:`Document Type`: this is the document type `(03) Purchase Liquidation`
-- :guilabel:`Document number`: type the document number (sequence), you will only have to do this
-  once, then the sequence will be automatically assigned for the next documents.
-- :guilabel:`Payment Method (SRI)`: select how the invoice is going to be paid.
-- :guilabel:`Products`: specify the product with the correct taxes.
+- :guilabel:`Proveedor`: seleccione el proveedor.
+- :guilabel:`Fecha de la factura`: fecha de emisión.
+- :guilabel:`Diario`: seleccione el diario de liquidaciones de compra.
+- :guilabel:`Tipo de Documento`: `(03) Liquidación de compra de Bienes o Prestación de servicios`. Se asigna al
+  elegir el diario.
+- :guilabel:`Número de Documento`: escriba el número solo la primera vez; la secuencia se asigna automáticamente
+  en los siguientes documentos.
+- :guilabel:`Método de pago (SRI)`: seleccione cómo se pagará.
+- :guilabel:`Líneas de factura`: agregue los productos con los impuestos correctos.
 
-Once you review the information you can validate the :guilabel:`Purchase Liquidation`.
+Una vez revisada la información, haga clic en :guilabel:`Confirmar`.
 
 .. image:: ecuador/purchase-liquidation.png
    :align: center
-   :alt: Purchase liquidation for Ecuador.
+   :alt: Liquidación de compra en borrador.

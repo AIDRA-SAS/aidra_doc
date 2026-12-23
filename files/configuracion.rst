@@ -1,277 +1,222 @@
-
 Introducción
 ============
 
-Con la localización ecuatoriana puede generar documentos electrónicos con su XML, folio Fiscal,
-con firma electrónica y conexión directa al SRI.
+Con la localización ecuatoriana puede generar documentos electrónicos con su XML, clave de acceso,
+firma electrónica y conexión directa al :abbr:`SRI (Servicio de Rentas Internas)`.
 
-Los documentos soportados son Facturas, Notas de Crédito, Notas de Débito, Liquidaciones de Compra y
-Retenciones de Venta/Compra, Guías de Remisión.
-
-La organización territorial ecuatoriana está incluida en la localización, lo que permite agregar a los Contactos
-Provincias, Cantones y Parroquias.
-
-.. note::
-   La localización ecuatoriana está disponible en el siguiente repositorio
+Los documentos soportados son facturas, notas de crédito, notas de débito, liquidaciones de compra,
+retenciones y guías de remisión.
 
 
-Instalación de los Módulos
+Instalación de los módulos
 --------------------------
 
-:ref:`Install <general/install>` Los módulos pertenicien
-localization:
+Desde la aplicación :guilabel:`Aplicaciones`, instale los siguientes módulos:
 
 .. list-table::
    :header-rows: 1
    :widths: 25 25 150
 
-   * - Name
-     - Technical name
-     - Description
-   * - :guilabel:`Localizacón Base`
-     - `l10n_ec_base`
-     - El paquete por defecto :doc:`fiscal localization package <../fiscal_localizations>`, agrega características contables
-       características para la localización ecuatoriana, las cuales representan la configuración mínima
-       requerida para que una empresa opere en Ecuador de acuerdo a los lineamientos establecidos por la
-       :abbr:`SRI (servicio de rentas internas)`. The module's installation automatically loads:
-       Plan contable, impuestos, tipos de documentos, tipos de soporte fiscal. Además, la generación de
-       formularios 103 y 104 es automática.
-   * - :guilabel:`Documentos Electrónicos`
-     - `l10n_ec_edi`
-     - Incluye todos los requisitos técnicos y funcionales para generar y validar
-       :doc:`Documentos Electrónicos
-       <../contabilidad/facturas_clientes/factura_electronica>`, basado en la Documentación Técnica
-       publicada por el SRI. Los documentos autorizados son: Facturas, Notas de Crédito,Liquidaciones de Compra 
-  
-
+   * - Nombre
+     - Nombre técnico
+     - Descripción
+   * - :guilabel:`Localización base`
+     - ``l10n_ec``
+     - Agrega las características contables que representan la configuración mínima requerida para que una
+       empresa opere en Ecuador, de acuerdo con los lineamientos del SRI. Al instalarlo se cargan el plan
+       contable, los impuestos y los tipos de documentos.
+   * - :guilabel:`Documentos electrónicos`
+     - ``l10n_ec_edi``
+     - Incluye los requisitos técnicos y funcionales para generar y validar documentos electrónicos, según la
+       documentación técnica publicada por el SRI.
+   * - :guilabel:`Guía de remisión`
+     - ``l10n_ec_edi_stock``
+     - Permite emitir guías de remisión desde las entregas de Inventario.
+   * - :guilabel:`Reportes`
+     - ``l10n_ec_reports``
+     - Agrega los reportes contables y tributarios de Ecuador.
+   * - :guilabel:`Validaciones de documentos electrónicos`
+     - ``l10n_ec_ed_validation``
+     - Módulo de AIDRA que agrega los motivos SRI de las notas de crédito (Art. 15) y de débito (Art. 16), y las
+       reglas de retención de IVA y de renta.
 
 .. note::
-   When you install a database from scratch selecting `Ecuador` as the country, Odoo automatically
-   installs the base module :guilabel:`Ecuadorian - Accounting`.
+   Si crea una base de datos desde cero y selecciona `Ecuador` como país, Odoo instala automáticamente el
+   módulo base de la localización.
 
-Configurar Compañia
--------------------
+Configurar la compañía
+----------------------
 
-Para configurar la información de su empresa, vaya a la aplicación :guilabel:`Contacts` y busque el nombre dado
-a su empresa o active :ref:`modo-desarrollador <modo-desarrollador>` y vaya a :menuselection:`Empresa
---> Contacto` y luego edita el contacto para configurar la siguiente información:
+Vaya a :menuselection:`Ajustes --> Usuarios y empresas --> Empresas`, abra su empresa y configure:
 
-#. Marque la opción :guilabel:`Empresa` en la parte superior
+- :guilabel:`Nombre de la empresa` y logotipo.
+- :guilabel:`Dirección`.
+- :guilabel:`RUC`.
+- :guilabel:`Teléfono`.
+- :guilabel:`Correo electrónico`.
 
-   - :guilabel:`Nombre
-   - :guilabel:`Dirección`
-   - :guilabel:`Número de identificación`
-   - :guilabel:`Tipo de contribuyente
-   - :guilabel:`Teléfono`
-   - :guilabel:`Email`
-
-#. Suba el logotipo de la empresa y s
-
-.. image:: img/companie.png
+.. image:: ecuador/companie.png
    :align: center
-   :alt: Populate company data for Ecuador in Odoo Contacts.
+   :alt: Datos de la compañía en Odoo.
 
-Documentos Electrónicos
+.. important::
+   En el contacto de la empresa, el tipo de :guilabel:`Número de Identificación` debe ser `Registro Único de
+   Contribuyentes` (RUC). Con otro tipo, Odoo no genera la clave de acceso y el SRI rechaza el documento.
+
+Documentos electrónicos
 -----------------------
 
-Para cargar su información para documentos electrónicos vaya a :menuselection:`Contabilidad -->
-Configuración --> Ajustes` y busque :comando:`Localización Ecuatoriana`.
+Para configurar los documentos electrónicos vaya a :menuselection:`Contabilidad --> Configuración -->
+Ajustes` y busque la sección :guilabel:`Localización ecuatoriana`:
 
-
-Configure la siguiente información:
-
-
-- :guilabel:`Nombre legal de la empresa`.
-- :guilabel:`Utilizar servidores de producción`: marque la casilla si su empresa va a realizar documentos electrónicos en un entorno de producción.
-  documentos en el entorno de producción. Si desea utilizar el entorno de pruebas para los documentos
-  entonces mantenga la casilla desmarcada.
-- :guilabel:`Régimen`: seleccione si su empresa está en Régimen General Ordinario o está calificada como RIMPE.
-- :guilabel:`Obligado a llevar libros contables`: marque la casilla si su empresa tiene esta
-  condición.
-- :guilabel:`Impuestos por defecto para las retenciones`.
-- :guilabel:`Emitir retenciones`: marque la casilla si su empresa va a realizar retenciones electrónicas.
-  electrónicas.
-- :guilabel:`Retener consumibles`: ponga el código de la retención para cuando compre bienes.
-- :guilabel:`Retener servicios`: ponga el código de la retención para cuando compre servicios.
-- :guilabel:`Retener tarjeta de crédito`: ponga el código de la retención para cuando compre con tarjeta de crédito
-  tarjeta de crédito
-- :guilabel:`Número de agente de retención`: ponga el número de resolución del agente de retención de la empresa, si
-  aplicable a su empresa.
-- :guilabel:`Archivo de certificado electrónico`: cargue el certificado electrónico y la contraseña, y guárdelo.
-- :guilabel:`Número de contribuyente especial`: si su empresa está calificada como contribuyente especial,
-  rellene este campo con su correspondiente número de contribuyente.
+- :guilabel:`Razón social de la Compañía`: nombre legal de la empresa. Es obligatorio para confirmar facturas.
+- :guilabel:`Régimen`: seleccione si su empresa está en régimen regular o está calificada como RIMPE.
+- :guilabel:`Número de Contribuyente Especial`: si su empresa está calificada como contribuyente especial,
+  escriba su número.
+- :guilabel:`Obligado a Llevar Libros de Contabilidad`: marque la casilla si su empresa tiene esta condición.
+- :guilabel:`Archivo de certificado para SRI`: seleccione el certificado de firma electrónica. Para cargarlo,
+  siga el enlace :guilabel:`Certificados SRI`.
+- :guilabel:`Usar servidores de producción`: marque la casilla para emitir documentos en el entorno de
+  producción. Si está desmarcada, los documentos se envían al entorno de pruebas del SRI.
+- Retenciones predeterminadas para bienes, servicios y tarjeta de crédito: código de retención que se aplica en
+  cada caso.
+- :guilabel:`Número de agente de retención`: número de resolución, si aplica a su empresa.
 
 .. image:: ecuador/firma-electronica.png
    :align: center
-   :alt: Firma electrónica para Ecuador.
+   :alt: Ajustes de la localización ecuatoriana y firma electrónica.
 
 
+Tipos de contribuyente y retención de IVA
+-----------------------------------------
 
-VAT withholding
----------------
+Esta configuración solo aplica si el SRI ha calificado a su empresa como *agente de retención*; en caso
+contrario, omita este paso. Vaya a :menuselection:`Contabilidad --> Configuración --> Ecuatoriano SRI --> Tipo
+Contribuyente SRI`.
 
-This configuration only applies if you are qualified as a *Withholding Agent* by the SRI, otherwise
-skip this step. To configure your VAT withholding, go to :menuselection:`Accounting --> Accounting
---> Configuration --> Ecuadorian SRI: Taxpayer Type SRI`.
-
-You must configure the withholding percentage that applies for each type of taxpayer, specify the
-:guilabel:`Goods VAT Withholding` and the :guilabel:`Services VAT Withholding`.
+Configure los porcentajes que aplican a cada tipo de contribuyente en :guilabel:`Retención IVA Bienes` y
+:guilabel:`Retención de IVA de servicios`.
 
 .. image:: ecuador/contributor-type.png
    :align: center
-   :alt: Taxpayer Type configuration for Ecuador.
+   :alt: Tipos de contribuyente del SRI.
 
 .. tip::
-   In the case that the :guilabel:`Taxpayer Type` is `RIMPE`, also configure the :guilabel:`Profit
-   Withholding` percentage.
+   Si el tipo de contribuyente es `RIMPE`, configure también el porcentaje de :guilabel:`Retención Renta`.
 
-Puntos de Emisión
+Puntos de emisión
 -----------------
 
-To configure your printer points, go to :menuselection:`Accounting --> Configuration --> Accounting:
-Journals`.
+Los puntos de emisión se configuran en los diarios: vaya a :menuselection:`Contabilidad --> Configuración -->
+Diarios`. Configure para cada punto de emisión la siguiente información:
 
-Printer points need to be configured for each type of electronic document that you need. For
-example: Customer Invoice, Credit Notes, and Debit Notes
+- :guilabel:`Nombre del diario`: en el formato `[Entidad emisora]-[Punto de emisión] [Tipo de documento]`, por
+  ejemplo `001-001 Facturas de cliente`.
+- :guilabel:`Tipo`: seleccione `Ventas`.
+- :guilabel:`Usa Documentos?`: se marca automáticamente; déjela marcada.
+- :guilabel:`Entidad emisora`: número del establecimiento.
+- :guilabel:`Punto de emisión`: número del punto de emisión.
+- :guilabel:`Dirección de emisiones`: dirección del establecimiento.
+- :guilabel:`Prefijo de secuencia`: código único para la secuencia de los asientos contables.
+- :guilabel:`Cuenta de ingresos predeterminada`: cuenta contable de ingresos.
+- :guilabel:`Secuencia de notas de crédito dedicada` y :guilabel:`Secuencia de notas de débito dedicada`:
+  márquelas si las notas emitidas desde este diario llevan su propia secuencia.
 
-For each printer point, you need to configure the following information:
-
-- :guilabel:`Journal Name`: in this format `[Emission Entity]-[Emission Point] [Document Type]`, for
-  example: `001-001 Sales Documents`.
-- :guilabel:`Type`: refers to the type of journal, select `Sales`.
-- :guilabel:`Use Documents?`: this checkbox is automatically checked, leave it checked.
-- :guilabel:`Emission Entity`: configure the establishment number.
-- :guilabel:`Emission Point`: configure the printer point.
-- :guilabel:`Emission address`: configure the address of the establishment.
-- :guilabel:`Default income account`: configure the default income account.
-- :guilabel:`Dedicated Credit Note Sequence`: check the checkbox if *Credit Notes* are to be
-  generated from this printer point - journal.
-- :guilabel:`Short Code`: This is the unique code for the sequence of accounting entries, enter a
-  unique 5-digit code, for example: `VT001`
-
-Customer Invoice, Credit Notes and Debit Notes need to use the same journal as the
-:guilabel:`Emission Point`, and the :guilabel:`Entity Point` should be unique per journal.
+Las facturas de cliente, las notas de crédito y las notas de débito de un mismo punto de emisión usan el mismo
+diario.
 
 .. image:: ecuador/printer-point.png
    :align: center
-   :alt: Configuring a printer point for Ecuador electronic document type of Customer Invoices.
+   :alt: Diario de ventas configurado como punto de emisión.
 
 .. note::
-   In the :guilabel:`Advanced Settings` tab, check the :guilabel:`Electronic Invoicing` checkbox to
-   enable it for Ecuador.
+   En la pestaña :guilabel:`Ajustes avanzados`, marque `Ecuadorian Edi Format` en :guilabel:`Facturación
+   electrónica` para habilitar el envío al SRI.
 
-.. seealso::
-   :doc:`../accounting/customer_invoices/electronic_invoicing`
+Configuración de datos maestros
+-------------------------------
 
-Configuracón de Datos Maestros
-------------------------------
-
-Plan de Cuentas
+Plan de cuentas
 ~~~~~~~~~~~~~~~
 
-The :doc:`chart of accounts <../accounting/get_started/chart_of_accounts>`
-is installed by default as part of the set of data included in the localization module, the accounts
-are mapped automatically in Taxes, Default Account Payable, Default Account Receivable.
+El plan de cuentas se instala con la localización, y sus cuentas quedan asignadas automáticamente en los
+impuestos y en las cuentas predeterminadas por pagar y por cobrar.
 
-The chart of accounts for Ecuador is based on the most updated version of Superintendency of
-Companies, which is grouped in several categories and is compatible with NIIF accounting.
-
-You can add or delete accounts according to the company's needs.
+Se basa en el plan de la Superintendencia de Compañías, está agrupado en categorías y es compatible con las
+NIIF. Puede agregar o eliminar cuentas según las necesidades de la empresa.
 
 Productos
-~~~~~~~~
+~~~~~~~~~
 
-In addition to the basic information in your products, you must add the configuration of the
-withholding code (tax) that applies.
-
-Go to :menuselection:`Accounting --> Vendors:  Products` under the tab "Purchase"
+Además de la información básica del producto, configure el código de retención que le aplica. Vaya a
+:menuselection:`Contabilidad --> Proveedores --> Productos`, abra el producto y, en la pestaña
+:guilabel:`Información general`, complete el campo :guilabel:`Retención Renta`.
 
 .. image:: ecuador/products.png
    :align: center
-   :alt: Product for Ecuador.
+   :alt: Producto con su código de retención de renta.
 
 Contactos
-~~~~~~~~
+~~~~~~~~~
 
-Configure la siguiente información cuando cree un contacto:
+Configure la siguiente información al crear un contacto:
 
-- Marque la opción :guilabel:`Empresa` en la parte superior si es un contacto con RUC, o marque
-  :guilabel:`Individual` si es un contacto con cedula o pasaporte.
-- :guilabel:`Nombre
-- :guilabel:`Dirección`: :guilabel:`Calle` es un campo obligatorio para confirmar la Factura Electrónica.
-- :guilabel:`Número de Identificación`: seleccione un tipo de identificación `RUC`, `Cédula` o `Pasaporte`.
-- :guilabel:`Tipo de Contribuyente`: seleccione el Tipo de Contribuyente del ISR del contacto.
-- :guilabel:`Teléfono`
-- :guilabel:`Correo electrónico`
+- Marque :guilabel:`Empresa` si el contacto es una sociedad o :guilabel:`Persona` si es una persona natural.
+- Nombre del contacto.
+- :guilabel:`Dirección`: la calle es obligatoria para confirmar la factura electrónica.
+- :guilabel:`Número de Identificación`: seleccione el tipo (RUC, cédula o pasaporte) y escriba el número.
+- :guilabel:`SRI Tipo de Contribuyente`: seleccione el tipo de contribuyente del contacto.
+- Teléfono y correo electrónico.
+- :guilabel:`Posición fiscal`: en la pestaña :guilabel:`Ventas y compras`, por ejemplo `Régimen nacional`.
 
 .. image:: ecuador/contacts.png
-   :align: centro
-   :alt: Contactos para Ecuador.
+   :align: center
+   :alt: Contacto con los datos requeridos para Ecuador.
 
-.. nota::
-   La :guilabel:`SRI Tipo de Contribuyente` tiene dentro la configuración de que IVA y Ganancias
-   retenciones se aplicarán al utilizar este contacto en la Factura de Proveedor, y luego crear una retención
-   desde allí.
-   
-Revisión de Impuestos
+.. note::
+   El :guilabel:`SRI Tipo de Contribuyente` determina qué retenciones de IVA y de renta se proponen al registrar
+   la retención de una factura de este proveedor.
+
+Revisión de impuestos
 ~~~~~~~~~~~~~~~~~~~~~
 
-Como parte del módulo de localización, los impuestos se crean automáticamente con su configuración y
-cuentas financieras relacionadas.
+Los impuestos se crean automáticamente con su configuración y sus cuentas contables. Para revisarlos vaya a
+:menuselection:`Contabilidad --> Configuración --> Impuestos`.
 
 .. image:: ecuador/impuestos.png
-   :align: centro
-   :alt: Impuestos para Ecuador.
+   :align: center
+   :alt: Lista de impuestos para Ecuador.
 
-Se han configurado automáticamente las siguientes opciones:
+Cada impuesto incluye las siguientes opciones:
 
-- :guilabel:`Soporte de Impuestos`: a configurar solo en el impuesto IVA, esta opción es útil cuando se
-  registrar retenciones de compras.
-- :guilabel:`Código ATS`: para configurar sólo en códigos de retención de IVA, es importante cuando
-  registrar la retención.
-- :guilabel:`Retenciones IRPF`: configurar los códigos del modelo 104 si es un impuesto IVA y configurar los códigos
-  del formulario 103 si es una retención de IRPF.
+- :guilabel:`Sustento Tributario`: se configura solo en los impuestos de IVA y se usa al registrar las
+  retenciones de compra.
+- :guilabel:`Código ATS`: se configura solo en los códigos de retención y se usa al registrar la retención.
+- :guilabel:`Código base` y :guilabel:`Código aplicado`: casillas del formulario 104, si es un impuesto de IVA, o
+  del formulario 103, si es una retención de renta.
 - :guilabel:`Nombre del impuesto`:
 
-  - Para el impuesto IVA, formatee el nombre como: `IVA [porcentaje] (104, [código formulario] [código soporte impuesto] [soporte impuesto
-    nombre corto])`.
-  - Para el código de retención del impuesto sobre la renta, formatee el nombre como: `Código ATS [Porcentaje de retención] [retención
-    nombre]`
+  - IVA: `IVA [porcentaje] ([código de formulario], [código de sustento] [nombre corto del sustento])`, por
+    ejemplo `IVA 15% (510, 01 Créd)`.
+  - Retención de renta: `[código ATS] [porcentaje] [nombre de la retención]`, por ejemplo `312 2% Transferencia
+    Bienes`.
 
-Una vez instalado el módulo de Ecuador, los impuestos más comunes se configuran automáticamente. Si usted
-necesita crear uno adicional, puede hacerlo, para lo cual debe basarse en la
-configuración de los impuestos existentes.
+Si necesita un impuesto adicional, créelo tomando como base la configuración de uno existente.
 
 .. image:: ecuador/impuestos-con-impuestos-soporte.png
    :align: center
-   :alt: Impuestos con soporte tributario para Ecuador.
+   :alt: Impuesto de IVA con sustento tributario.
 
 
-Tipos de Documentos Contables
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Tipos de documentos contables
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Algunas transacciones contables como *Facturas de clientes* y *Facturas de proveedores* se clasifican por tipos de documentos.
-documentos. Estos son definidos por las autoridades fiscales gubernamentales, en este caso por el SRI.
+Las facturas de clientes, las facturas de proveedores y otras transacciones se clasifican por los tipos de
+documento que define el SRI. Cada tipo puede tener una secuencia única por diario.
 
-Cada tipo de documento puede tener una secuencia única por diario donde se asigna. Como parte de la
-Como parte de la localización, el tipo de documento incluye el país en el que el documento es aplicable.
-datos se crean automáticamente cuando se instala el módulo de localización.
-
-La información requerida para los tipos de documentos se incluye por defecto, por lo que el usuario no necesita
-rellenar nada.
+Los tipos de documento se crean automáticamente al instalar la localización, por lo que no necesita configurar
+nada. Puede consultarlos en :menuselection:`Contabilidad --> Configuración --> Tipos de Documentos`.
 
 .. image:: ecuador/document-types.png
    :align: center
-   :alt: Document types for Ecuador.
-
-
-
-
-
-
-
-
-
-
-
-
+   :alt: Tipos de documento para Ecuador.
