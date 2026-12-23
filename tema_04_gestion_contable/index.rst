@@ -12,11 +12,11 @@ y Ganancias— y Balance General —o Balance de Situación—.
 .. important::
    Antes de comenzar debe estar instalado el **paquete de localización fiscal**
    correspondiente al país de la empresa, disponible en **CONTABILIDAD ‣
-   CONFIGURACIÓN ‣ AJUSTES**. En el caso español, su instalación incorpora el
-   Plan General Contable, los impuestos —IVA repercutido y soportado—, las
-   posiciones fiscales y los modelos tributarios. La localización solo puede
-   instalarse mientras no existan asientos contabilizados, de modo que debe
-   abordarse al principio.
+   CONFIGURACIÓN ‣ AJUSTES**. En el caso de Ecuador, su instalación incorpora el
+   plan de cuentas, los impuestos —IVA en ventas y en compras, con la tarifa
+   general del 15 %, y retenciones—, las posiciones fiscales y los reportes
+   tributarios. La localización solo puede instalarse mientras no existan
+   asientos contabilizados, de modo que debe abordarse al principio.
 
 Estados de una factura en Odoo 19
 =================================
@@ -84,7 +84,7 @@ directamente sobre los campos —sin ningún botón de edición previo— para a
 por ejemplo, la **FECHA DE FACTURA** o los **TÉRMINOS DE PAGO**.
 
 La pestaña **OTRA INFORMACIÓN** permite asignar la **POSICIÓN FISCAL** aplicable
-al cliente —por ejemplo, **RÉGIMEN NACIONAL** en la localización española—, el
+al cliente —por ejemplo, **RÉGIMEN NACIONAL** en la localización ecuatoriana—, el
 vendedor responsable y las referencias del documento.
 
 La cuenta contable de cada línea aparece en la columna **CUENTA** de la pestaña
@@ -93,10 +93,12 @@ define en su ficha, pestaña **CONTABILIDAD**, campo **CUENTA POR COBRAR**, y
 puede crearse desde el propio desplegable: escriba el código y el nombre de la
 cuenta y elija **CREAR Y EDITAR**.
 
-En el ámbito español, las cuentas de clientes comienzan por 430000. El campo
-**TIPO** debe ser **POR COBRAR**. El campo **IMPUESTOS PREDETERMINADOS** puede
-dejarse en blanco, ya que los impuestos de la factura proceden del producto; en
-la localización española, el habitual es el que corresponde a un 21 % de IVA.
+El código depende del plan de cuentas de la empresa; en la localización
+ecuatoriana, por ejemplo, la cuenta de clientes locales predeterminada es la
+1102050101. El campo **TIPO** debe ser **POR COBRAR**. El campo **IMPUESTOS
+PREDETERMINADOS** puede dejarse en blanco, ya que los impuestos de la factura
+proceden del producto; en Ecuador, el habitual es el que corresponde a un 15 % de
+IVA.
 Pulse **GUARDAR** para crear la cuenta y almacene la ficha del cliente con el
 icono de **nube**, situado junto al nombre del registro. La figura 49 muestra un
 ejemplo de cuenta contable asociada a un cliente.
@@ -112,11 +114,12 @@ ejemplo de cuenta contable asociada a un cliente.
    Figura 49. Datos que deben introducirse en la nueva cuenta contable de un
    cliente. Fuente: elaboración propia a partir de Odoo 19 Enterprise.
 
-En España, el IVA repercutido se refleja en la cuenta 477000. Conviene advertir
-que la base de datos de demostración de Odoo emplea un plan contable genérico
-—con cuentas como la 121000, *Cuenta por cobrar*— distinto del que aparece tras
-instalar la localización española. Las figuras 50 y 51 muestran los datos que
-deben introducirse en las pestañas **LÍNEAS DE FACTURA** y **OTRA INFORMACIÓN**.
+En Ecuador, el IVA cobrado en ventas locales se refleja en la cuenta 2114010101.
+Conviene advertir que la base de datos de demostración de Odoo emplea un plan
+contable genérico —con cuentas como la 121000, *Cuenta por cobrar*— distinto del
+que aparece tras instalar la localización ecuatoriana. Las figuras 50 y 51
+muestran los datos que deben introducirse en las pestañas **LÍNEAS DE FACTURA**
+y **OTRA INFORMACIÓN**.
 
 .. figure:: figura_050.png
    :alt: Factura de cliente: pestaña Líneas de factura
@@ -182,9 +185,10 @@ Existen dos formas de registrar la factura recibida del proveedor:
 En el formulario deben introducirse la **REFERENCIA DE FACTURA** —el número del
 documento emitido por el proveedor—, la **FECHA DE LA FACTURA**, que es
 obligatoria, y la **FECHA DE VENCIMIENTO** del pago, o bien los **TÉRMINOS DE
-PAGO**. En España, las cuentas implicadas son la 600000, de compras de
-mercaderías, y la 472000, de IVA soportado (véase el ejemplo de la figura 56),
-según el plan contable que resulte aplicable.
+PAGO**. Las cuentas implicadas son la de gastos o compras, que aparece en la
+columna **CUENTA** —la 600000 en el ejemplo de la figura 56—, y la del IVA
+pagado, que en la localización ecuatoriana es la 11050101 para las compras
+locales.
 
 .. figure:: figura_056.png
    :alt: Detalle de los datos de la factura del proveedor
