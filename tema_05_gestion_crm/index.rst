@@ -39,7 +39,8 @@ operaciones que permite realizar.
 .. note::
    En Odoo 19, **CRM es una aplicación independiente**, con su propia entrada en
    el selector de aplicaciones y sus propios menús: **VENTAS**, **LEADS**,
-   **REPORTES** y **CONFIGURACIÓN**. En versiones antiguas del ERP, el CRM se
+   **REPORTES** y **CONFIGURACIÓN**. El menú **LEADS** solo aparece cuando se
+   activa su uso en los ajustes. En versiones antiguas del ERP, el CRM se
    presentaba como un conjunto de submenús dentro de la aplicación Ventas. Esta
    es la diferencia estructural más importante de este capítulo respecto a
    ediciones anteriores del manual.
@@ -53,8 +54,7 @@ aparece una nueva entrada **CRM** en el selector de aplicaciones.
 Para aprovechar todas sus funcionalidades conviene habilitar el uso de **LEADS**
 —denominados **INICIATIVAS** en versiones anteriores del ERP—. Acceda a **CRM ‣
 CONFIGURACIÓN ‣ AJUSTES** y, en la sección **CRM**, marque la casilla **LEADS**,
-cuya descripción indica que deben usarse cuando se necesita un paso de
-calificación previo a la creación de una oportunidad o de un cliente. Pulse
+que agrega un paso de calificación previo a la creación de una oportunidad. Pulse
 después el botón **GUARDAR** de la parte superior para aplicar el cambio (véase
 figura 81).
 
@@ -93,24 +93,26 @@ En **CRM ‣ VENTAS ‣ MI FLUJO** se accede a las cuatro fases predefinidas:
 4) **GANADO**: el destinatario acepta la oferta y, por tanto, se confirma el
    pedido.
 
-Odoo asigna a cada etapa un porcentaje estimado de éxito: un 10 % a NUEVO, un
-30 % a CALIFICADO, un 70 % a PROPUESTA y un 100 % a GANADO. El porcentaje
-aumenta, por tanto, conforme la oportunidad avanza por el flujo definido.
+Cada oportunidad tiene, además, una **PROBABILIDAD** estimada de éxito. Odoo 19 la
+calcula automáticamente mediante la **puntuación predictiva**, a partir del
+histórico de oportunidades ganadas y perdidas y de datos como la etapa, el país,
+el origen o las etiquetas. La probabilidad llega al 100 % al alcanzar la etapa
+GANADO.
 
-.. note::
-   Odoo 19 Enterprise incorpora la **puntuación predictiva de leads**, que
-   calcula automáticamente la probabilidad de éxito a partir del histórico de
-   oportunidades ganadas y perdidas. Cuando esta función está activa, el
-   porcentaje deja de ser un valor fijo por etapa y se recalcula para cada
-   oportunidad. Puede desactivarse en una etapa concreta si se prefiere trabajar
-   con probabilidades fijas, tal y como se explica más adelante.
+.. important::
+   A diferencia de versiones anteriores, las etapas ya no tienen asignado un
+   porcentaje fijo de éxito: el campo **PROBABILIDAD** ha desaparecido de su
+   configuración. Si no se está de acuerdo con el valor calculado, puede
+   modificarse manualmente en el formulario de cada oportunidad. Las variables que
+   intervienen en el cálculo se consultan en **CRM ‣ CONFIGURACIÓN ‣ AJUSTES**,
+   apartado **PUNTUACIÓN PREDICTIVA DE LEADS**.
 
-El CRM permite añadir o eliminar las etapas que se consideren necesarias y
-ajustar sus porcentajes. Podría, por ejemplo, intercalarse entre PROPUESTA —con
-un 60 %— y GANADO —con un 100 %— una etapa denominada NEGOCIACIÓN, con un 75 %.
+El CRM permite añadir o eliminar las etapas que se consideren necesarias. Podría,
+por ejemplo, intercalarse entre PROPUESTA y GANADO una etapa denominada
+NEGOCIACIÓN.
 
-Para modificar las etapas, acceda a la vista kanban del flujo y pulse el icono
-**+** situado a la derecha de la última columna (véase figura 82).
+Para añadir una etapa, acceda a la vista kanban del flujo y pulse el icono de
+doble flecha (**»**) situado a la derecha de la última columna (véase figura 82).
 
 .. figure:: figura_082.png
    :alt: Opción para añadir una nueva fase al flujo de ventas
@@ -119,7 +121,7 @@ Para modificar las etapas, acceda a la vista kanban del flujo y pulse el icono
    ventas. Fuente: elaboración propia a partir de Odoo 19 Enterprise.
 
 Escriba en el campo que aparece el nombre de la nueva etapa —NEGOCIACIÓN, en
-nuestro ejemplo— y pulse **AGREGAR** (véase figura 83).
+nuestro ejemplo— y confirme con el botón **✓** (véase figura 83).
 
 .. figure:: figura_083.png
    :alt: Fase añadida al flujo de ventas
@@ -128,10 +130,9 @@ nuestro ejemplo— y pulse **AGREGAR** (véase figura 83).
    partir de Odoo 19 Enterprise.
 
 A continuación hay que reubicar la etapa en la posición que le corresponde,
-seleccionando su cabecera y arrastrándola con el cursor. Para reasignar los
-porcentajes de las etapas Propuesta y Negociación, sitúe el cursor sobre el
-nombre de la etapa y pulse el icono de engranaje que aparece a su derecha (véase
-figura 84).
+seleccionando su cabecera y arrastrándola con el cursor. Para modificar las
+características de una etapa, sitúe el cursor sobre su nombre y pulse el icono de
+engranaje que aparece a su derecha (véase figura 84).
 
 .. figure:: figura_084.png
    :alt: Modificación de las características de las etapas del flujo de ventas
@@ -139,20 +140,27 @@ figura 84).
    Figura 84. Modificación de las características de las etapas del flujo de
    ventas. Fuente: elaboración propia a partir de Odoo 19 Enterprise.
 
-El icono despliega un menú con las opciones **EDITAR**, **PLEGAR**, **ELIMINAR**
-y **ARCHIVAR TODO**. Elija **EDITAR** para modificar las características de la
-etapa: en el cuadro de diálogo que se abre, ajuste el campo **PROBABILIDAD** y
-pulse **GUARDAR Y CERRAR** (véase figura 85).
+El icono despliega un menú con las opciones **PLEGAR**, **EDITAR**,
+**AUTOMATIZACIONES** y **ELIMINAR**. Elija **EDITAR** para abrir el cuadro de
+diálogo de la etapa (véase figura 85), que contiene los siguientes campos:
+
+* **PLEGADO EN EL FLUJO**: muestra la columna contraída en la vista kanban.
+* **EQUIPOS DE VENTAS**: limita la etapa a determinados equipos. Si se deja en
+  blanco, se comparte con todos.
+* **¿ESTÁ EN LA ETAPA GANADA?**: indica que las oportunidades de esta etapa se
+  consideran ganadas.
+* **DÍAS PARA DETERIORARSE**: número de días sin avances a partir del cual la
+  oportunidad se considera estancada y se destaca en rojo en el flujo.
+* **REQUISITOS**: condiciones que debe cumplir una oportunidad para pasar a la
+  etapa.
 
 .. figure:: figura_085.png
-   :alt: Modificación del porcentaje de éxito
+   :alt: Edición de una etapa del flujo de ventas
 
-   Figura 85. Modificación del porcentaje de éxito. Fuente: elaboración propia a
-   partir de Odoo 19 Enterprise.
+   Figura 85. Edición de una etapa del flujo de ventas. Fuente: elaboración propia
+   a partir de Odoo 19 Enterprise.
 
-El mismo procedimiento sirve para cambiar la probabilidad de la etapa
-NEGOCIACIÓN. Si desea que el valor introducido no sea recalculado por el sistema,
-desmarque la casilla **CAMBIAR LA PROBABILIDAD AUTOMÁTICAMENTE**.
+Realizados los cambios, pulse **GUARDAR**.
 
 Alta del equipo comercial
 =========================
@@ -165,7 +173,7 @@ acciones y tareas.
 En Odoo 19 el proceso consta de dos partes diferenciadas.
 
 **a) Alta de los usuarios.** Los usuarios se crean desde **AJUSTES ‣ USUARIOS Y
-COMPAÑÍAS ‣ USUARIOS**. Por defecto, la base de datos solo cuenta con el usuario
+EMPRESAS ‣ USUARIOS**. Por defecto, la base de datos solo cuenta con el usuario
 **ADMINISTRADOR**, que posee los máximos privilegios de acceso.
 
 Para dar de alta a un miembro del equipo comercial, pulse **NUEVO** en la parte
@@ -177,32 +185,36 @@ puede incorporarse una fotografía. La pestaña **PERMISOS DE ACCESO** permite
 asignar los permisos sobre las distintas aplicaciones del ERP según el puesto
 que ocupe la persona en la empresa.
 
-Los permisos disponibles varían de una aplicación a otra, pero en general se
+El campo **FUNCIÓN** distingue entre **USUARIO** y **ADMINISTRADOR**, que puede
+modificar la configuración general. Debajo se elige el permiso de cada
+aplicación. Los niveles disponibles varían de una a otra, pero en general se
 reducen a tres posibilidades:
 
 * **ADMINISTRADOR**: puede modificar la configuración de la aplicación y acceder
   a toda su información.
 * **USUARIO**: accede a la información de la aplicación, pero no a su
   configuración.
-* **EN BLANCO**: no tiene acceso a la aplicación.
+* **NO**: no tiene acceso a la aplicación.
 
-En el caso concreto del CRM, el permiso de usuario puede restringirse a **SOLO
-SUS DOCUMENTOS** o ampliarse a **TODOS LOS DOCUMENTOS**, lo que determina si el
-comercial ve únicamente sus oportunidades o las de todo el equipo.
+El acceso al CRM depende del permiso **VENTAS**, que puede restringirse a
+**USUARIO: SOLO MOSTRAR DOCUMENTOS PROPIOS** o ampliarse a **USUARIO: TODOS LOS
+DOCUMENTOS**, lo que determina si el comercial ve únicamente sus oportunidades o
+las de todo el equipo.
 
-La pestaña **PREFERENCIAS** permite ajustar el idioma de la aplicación, la zona
-horaria y la firma que acompañará a los correos electrónicos del usuario.
+La pestaña **PREFERENCIAS** permite ajustar, entre otros datos, el idioma de la
+aplicación y la firma que acompañará a los correos electrónicos del usuario.
 
 El menú de acciones —icono de engranaje de la parte superior— incluye la opción
-**CAMBIAR LA CONTRASEÑA**. Como alternativa, el botón **ENVIAR INVITACIÓN POR
-CORREO ELECTRÓNICO** permite que sea el propio usuario quien la establezca.
-Guarde los datos con el icono de **nube**.
+**CAMBIAR CONTRASEÑA**. Como alternativa, el botón **ENVIAR UN CORREO ELECTRÓNICO
+DE INVITACIÓN** permite que sea el propio usuario quien la establezca. Guarde los
+datos con el icono de **nube**.
 
 **b) Configuración de los equipos de ventas.** Creados los usuarios, se agrupan
 en equipos comerciales desde **CRM ‣ CONFIGURACIÓN ‣ EQUIPOS DE VENTAS**. Al
-abrir un equipo se designa un **RESPONSABLE DEL EQUIPO** y se incorporan los
-miembros mediante el botón **AGREGAR**. Desde aquí también pueden fijarse
-objetivos de facturación y reglas de asignación automática de leads.
+abrir un equipo se designa un **LÍDER DEL EQUIPO** y se incorporan los miembros
+mediante la opción **AGREGAR VENDEDORES** de la pestaña **MIEMBROS**. Desde aquí
+también puede fijarse un **OBJETIVO DE FACTURACIÓN** mensual y, si se activa en
+los ajustes la **ASIGNACIÓN POR REGLAS**, el reparto automático de leads.
 
 Conviene, por último, iniciar sesión con cada usuario creado para verificar que
 dispone de acceso, que la configuración es correcta y que su cuenta queda
@@ -216,7 +228,7 @@ registrados. Vincular cada cliente a un comercial permite organizar mejor la
 información en los informes y en los análisis estadísticos.
 
 Acceda a **VENTAS ‣ ÓRDENES ‣ CLIENTES** y seleccione la empresa deseada. En la
-ficha del cliente, abra directamente la pestaña **VENTAS Y COMPRA** —el
+ficha del cliente, abra directamente la pestaña **VENTAS Y COMPRAS** —el
 formulario ya es editable, sin necesidad de pulsar ningún botón previo— y elija
 al comercial en el campo **VENDEDOR** (véase figura 86).
 
@@ -255,7 +267,7 @@ Los **CLIENTES**, en cambio, son aquellos interesados que ya han contactado con
 la empresa y con los que es posible iniciar una relación comercial, aunque
 todavía no hayan adquirido ningún producto.
 
-Para introducir los leads, acceda a **CRM ‣ LEADS ‣ LEADS** (véase figura 87).
+Para introducir los leads, acceda a **CRM ‣ LEADS** (véase figura 87).
 
 .. figure:: figura_087.png
    :alt: Alta de leads
@@ -265,26 +277,26 @@ Para introducir los leads, acceda a **CRM ‣ LEADS ‣ LEADS** (véase figura 8
 
 Pulse el botón **NUEVO** de la parte superior y cumplimente los campos del lead:
 
-* **LEAD**: denominación que identifica la posible oportunidad de venta.
-* **NOMBRE DE LA COMPAÑÍA**: razón social del cliente potencial.
+* **Título del lead**: denominación que identifica la posible oportunidad de venta.
+* **NOMBRE DE LA EMPRESA**: razón social del cliente potencial.
 * **DIRECCIÓN**: domicilio del cliente potencial.
 * **VENDEDOR**: comercial asignado al lead.
 * **EQUIPO DE VENTAS**: equipo asignado al lead.
-* **NOMBRE DE CONTACTO**: persona de contacto dentro de la empresa potencial.
+* **NOMBRE DEL CONTACTO**: persona de contacto dentro de la empresa potencial.
 * **CORREO ELECTRÓNICO**: dirección de dicha persona de contacto.
 * **PUESTO DE TRABAJO**: cargo que ocupa en su empresa.
-* **TELÉFONO** y **MÓVIL**: números de contacto.
+* **TELÉFONO**: número de contacto.
 * **PRIORIDAD**: importancia que la empresa atribuye al lead, expresada de una a
   tres estrellas.
 * **ETIQUETAS**: palabras clave que permiten clasificar los leads y facilitar su
   búsqueda.
 
 .. note::
-   El campo **FAX**, presente en versiones antiguas del ERP, ya no forma parte
-   del formulario estándar de contactos ni de leads.
+   Los campos **FAX** y **MÓVIL**, presentes en versiones anteriores del ERP, ya
+   no forman parte del formulario estándar de contactos ni de leads.
 
-Guarde la información con el icono de **nube** de la barra de navegación (véase
-figura 88).
+El campo **PROBABILIDAD** lo calcula el sistema. Guarde la información con el icono
+de **nube**, situado junto al nombre del registro (véase figura 88).
 
 .. figure:: figura_088.png
    :alt: Datos vinculados a los leads
@@ -295,10 +307,10 @@ figura 88).
 Para dar de alta nuevos clientes, acceda a **VENTAS ‣ ÓRDENES ‣ CLIENTES** y
 pulse **NUEVO**.
 
-Conviene advertir que, por la propia estructura del ERP, el listado de clientes
-incluye también a los miembros del equipo comercial. En él conviven, además,
-tanto los clientes en firme que ya han adquirido productos como los potenciales
-con los que se está empezando a negociar.
+El listado aplica por defecto un filtro que muestra únicamente los clientes a los
+que ya se ha facturado o que se han dado de alta desde este menú. Si se retira, aparecen todos los contactos: los clientes en firme, los
+potenciales con los que se está empezando a negociar y, por la propia estructura
+del ERP, también los miembros del equipo comercial (véase figura 89).
 
 .. figure:: figura_089.png
    :alt: Listado de clientes y miembros del equipo comercial
@@ -326,10 +338,11 @@ correspondiente o utilizar el botón **NUEVO** de la parte superior izquierda
 
 Los primeros datos que solicita el formulario son:
 
+* **EMPRESA** y **CONTACTO**: cliente con el que se relaciona.
 * **NOMBRE DE LA OPORTUNIDAD**: denominación que la identifica.
-* **CLIENTE**: cliente con el que se relaciona.
-* **INGRESO ESPERADO**: estimación del ingreso asociado.
-* **PRIORIDAD**: importancia que la empresa le atribuye.
+* **CORREO ELECTRÓNICO** y **TELÉFONO DEL CONTACTO**.
+* **Ingreso esperado**: estimación del ingreso asociado.
+* **Prioridad**: importancia que la empresa le atribuye, de una a tres estrellas.
 
 Introducidos los datos, pulse **AGREGAR**. El flujo de ventas mostrará entonces
 la oportunidad creada (véase figura 91).
@@ -347,14 +360,13 @@ manteniendo pulsado el botón izquierdo del ratón.
 
 Los datos de la oportunidad pueden completarse pulsando sobre la tarjeta, lo que
 abre su formulario, o mediante el icono de tres puntos verticales (⋮) situado en
-su esquina superior derecha (véase figura 92). Este icono da acceso a acciones
-rápidas como editar, cambiar el color, archivar o marcar la oportunidad como
-perdida.
+su esquina superior derecha, que aparece al situar el cursor sobre ella. Este
+icono da acceso a las acciones **EDITAR** y **ELIMINAR** y al cambio de color.
 
 En el formulario puede registrarse información adicional, como la **ACTIVIDAD**
 siguiente —una **LLAMADA** telefónica, por ejemplo—, que se planifica desde el
-botón **ACTIVIDADES** del *chatter*. Conviene cumplimentar también el campo
-**CIERRE PREVISTO**, que indica la fecha en la que se espera cerrar la
+botón **ACTIVIDAD** del *chatter*. Conviene cumplimentar también el campo
+**CIERRE ESPERADO**, que indica la fecha en la que se espera cerrar la
 oportunidad (véase figura 92).
 
 .. figure:: figura_092.png
@@ -365,27 +377,27 @@ oportunidad (véase figura 92).
 
 Guarde los cambios con el icono de **nube**. Dado que se ha elaborado una oferta
 para el cliente, conviene darla de alta en el sistema: desde el formulario de la
-oportunidad, pulse el botón **NUEVO PRESUPUESTO** de la parte superior (véase
+oportunidad, pulse el botón **NUEVA COTIZACIÓN** de la parte superior (véase
 figura 93).
 
 .. figure:: figura_093.png
-   :alt: Introducción del nuevo presupuesto
+   :alt: Introducción de la nueva cotización
 
-   Figura 93. Introducción del nuevo presupuesto. Fuente: elaboración propia a
+   Figura 93. Introducción de la nueva cotización. Fuente: elaboración propia a
    partir de Odoo 19 Enterprise.
 
-Cumplimente los datos del presupuesto y, tras comprobar que son correctos,
-guárdelo con el icono de **nube**. En **VENTAS ‣ ÓRDENES ‣ PRESUPUESTOS** podrá
+Cumplimente los datos de la cotización y, tras comprobar que son correctos,
+guárdela con el icono de **nube**. En **VENTAS ‣ ÓRDENES ‣ COTIZACIONES** podrá
 comprobar el resultado (véase figura 94).
 
 .. figure:: figura_094.png
-   :alt: Nuevo presupuesto introducido en el sistema
+   :alt: Nueva cotización introducida en el sistema
 
-   Figura 94. Nuevo presupuesto introducido en el sistema. Fuente: elaboración
+   Figura 94. Nueva cotización introducida en el sistema. Fuente: elaboración
    propia a partir de Odoo 19 Enterprise.
 
 Cuando se programa una actividad vinculada a una oportunidad, la tarjeta
-correspondiente muestra en **VENTAS ‣ MI FLUJO** un indicador de color que
+correspondiente muestra en **CRM ‣ VENTAS ‣ MI FLUJO** un indicador de color que
 señala su urgencia: verde para las actividades futuras, amarillo para las
 previstas para hoy y rojo para las vencidas. Al hacer clic sobre él pueden
 consultarse los detalles de la actividad, marcarla como realizada, registrar sus
@@ -397,9 +409,9 @@ resultados y planificar nuevas acciones (véase figura 95).
    Figura 95. Actividad programada vinculada con la oportunidad. Fuente:
    elaboración propia a partir de Odoo 19 Enterprise.
 
-Para convertir un lead en cliente y oportunidad, acceda a **CRM ‣ LEADS ‣
-LEADS**, ábralo y pulse el botón **CONVERTIR EN OPORTUNIDAD** de la parte
-superior (véase figura 96).
+Para convertir un lead en cliente y oportunidad, acceda a **CRM ‣ LEADS**, ábralo
+y pulse el botón **CONVERTIR A OPORTUNIDAD** de la parte superior (véase figura
+96).
 
 .. figure:: figura_096.png
    :alt: Botón que convierte un lead en oportunidad
@@ -410,7 +422,8 @@ superior (véase figura 96).
 El cuadro de diálogo solicita los datos de la conversión: si el lead debe
 transformarse en una oportunidad nueva o fusionarse con otra existente, el
 vendedor y el equipo de ventas asignados y si el cliente debe crearse como
-contacto nuevo, vincularse a uno ya registrado o no crearse.
+contacto nuevo o vincularse a uno ya registrado. Para completar la operación
+pulse **CREAR OPORTUNIDAD** (véase figura 97).
 
 .. figure:: figura_097.png
    :alt: Formulario de conversión de lead en oportunidad y cliente
@@ -419,7 +432,7 @@ contacto nuevo, vincularse a uno ya registrado o no crearse.
    elaboración propia a partir de Odoo 19 Enterprise.
 
 La oportunidad se crea por defecto en la etapa NUEVO, desde la que puede
-trasladarse a CALIFICADO en **VENTAS ‣ MI FLUJO**.
+trasladarse a CALIFICADO en **CRM ‣ VENTAS ‣ MI FLUJO**.
 
 Histórico de acciones
 ---------------------
@@ -431,8 +444,7 @@ llamadas telefónicas. Odoo incorpora esta función de documentación —denomin
 oportunidades, etc. Se sitúa en la parte inferior del formulario o en su lateral
 derecho, según el ancho de la pantalla.
 
-La figura 98 muestra el histórico de llamadas de un lead, accesible desde **CRM
-‣ LEADS**.
+La figura 98 muestra el histórico de un lead, accesible desde **CRM ‣ LEADS**.
 
 .. figure:: figura_098.png
    :alt: Área de histórico en el lead
@@ -462,8 +474,9 @@ Consulta de pendientes
 ----------------------
 
 Para consultar las actividades comerciales pendientes, acceda a **CRM ‣ VENTAS ‣
-MI FLUJO** y aplique el filtro **MIS ACTIVIDADES** o, si desea mayor detalle,
-**ACTIVIDADES VENCIDAS**.
+MIS ACTIVIDADES**. En el flujo de ventas, los colores de la barra situada bajo el
+nombre de cada etapa indican, además, qué parte de sus oportunidades tiene
+actividades futuras, previstas para hoy o vencidas.
 
 Resulta especialmente práctica la **VISTA DE ACTIVIDAD**, accesible desde el
 selector de vistas de la esquina superior derecha. Presenta una cuadrícula que
@@ -493,8 +506,8 @@ La oportunidad queda así reconocida como ganada y se traslada a la etapa GANADO
    Figura 101. Oportunidad ganada. Fuente: elaboración propia a partir de Odoo
    19 Enterprise.
 
-Si el cliente ha aceptado el presupuesto, debe reflejarse en el sistema desde
-**VENTAS ‣ ÓRDENES ‣ PRESUPUESTOS**, pulsando el botón **CONFIRMAR** de la parte
+Si el cliente ha aceptado la cotización, debe reflejarse en el sistema desde
+**VENTAS ‣ ÓRDENES ‣ COTIZACIONES**, pulsando el botón **CONFIRMAR** de la parte
 superior. Con ello se confirma el pedido y concluye el proceso.
 
 A partir de ese momento, el pedido está disponible en **VENTAS ‣ ÓRDENES ‣
@@ -505,8 +518,8 @@ Gestión de la actividad comercial del equipo de ventas
 
 Los responsables del equipo de ventas necesitan visualizar y evaluar la actividad
 que desarrolla el personal comercial. El menú **REPORTES** de la aplicación
-**CRM** reúne con ese fin varios informes: **FLUJO**, **ACTIVIDADES**, **LEADS**
-y **PREVISIÓN** (véase figura 102).
+**CRM** reúne con ese fin varios informes: **PRONÓSTICO**, **FLUJO**, **LEADS** y
+**ACTIVIDADES** (véase figura 102).
 
 .. figure:: figura_102.png
    :alt: Informes del equipo comercial
@@ -515,8 +528,9 @@ y **PREVISIÓN** (véase figura 102).
    partir de Odoo 19 Enterprise.
 
 Si accede al informe **FLUJO**, desactiva los filtros de la barra de búsqueda y
-selecciona la **VISTA DE TABLA DINÁMICA**, obtendrá una tabla en la que filtrar
-múltiples datos según la etapa del flujo de venta (véase figura 103).
+selecciona la vista **TABLA DINÁMICA**, obtendrá una tabla con los ingresos
+esperados por mes y etapa del flujo de venta (véase figura 103). Tenga en cuenta
+que, al retirar los filtros, el informe incluye también los leads.
 
 .. figure:: figura_103.png
    :alt: Tabla dinámica con las etapas del flujo de ventas
@@ -526,9 +540,9 @@ múltiples datos según la etapa del flujo de venta (véase figura 103).
 
 Al tratarse de una tabla dinámica, los datos mostrados pueden modificarse. El
 botón **MEDIDAS** permite añadir nuevas columnas: si se selecciona la opción
-**PROBABILIDAD**, por ejemplo, el informe mostrará, junto al valor de los
-ingresos esperados, la probabilidad media de las oportunidades (véase figura
-104).
+**INGRESO PRORRATEADO**, por ejemplo, el informe mostrará, junto a los ingresos
+esperados, ese mismo importe ponderado por la probabilidad de cada oportunidad
+(véase figura 104).
 
 .. figure:: figura_104.png
    :alt: Tabla dinámica con una nueva columna de datos
@@ -548,13 +562,13 @@ el botón **+** situado junto al mes y el año y seleccionar la opción **VENDED
    dinámicas. Fuente: elaboración propia a partir de Odoo 19 Enterprise.
 
 De este modo puede evaluarse el desempeño del equipo comercial y ajustar, por
-ejemplo, la remuneración de cada uno de sus miembros. El signo **–** situado a la
+ejemplo, la remuneración de cada uno de sus miembros. El botón **–** situado a la
 izquierda del mes elimina el desglose añadido y permite sustituirlo por otro; el
 botón **+** que aparece junto al nombre de los comerciales admite, a su vez,
 nuevos niveles de desglose.
 
 .. note::
-   El botón **DESCARGAR XLSX**, junto al selector de vistas, exporta la tabla
+   El botón **DESCARGAR XLSX**, situado sobre la tabla, exporta la tabla
    dinámica a una hoja de cálculo. Odoo 19 Enterprise ofrece además la opción
    **INSERTAR EN HOJA DE CÁLCULO**, que incorpora el informe a un documento de
    la aplicación **HOJA DE CÁLCULO** manteniendo el vínculo dinámico con los

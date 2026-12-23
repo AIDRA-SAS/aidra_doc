@@ -9,7 +9,7 @@ inventario y realizar búsquedas y filtros.
 Alta de productos
 =================
 
-Para dar de alta un producto, abra la aplicación **FABRICACIÓN** desde el
+Para dar de alta un producto, abra la aplicación **MANUFACTURA** desde el
 selector de aplicaciones y, en el menú **PRODUCTOS** de la barra superior, elija
 el submenú **PRODUCTOS**. A continuación pulse el botón **NUEVO**, situado en la
 parte superior izquierda.
@@ -19,11 +19,10 @@ La parte principal del formulario está formada por los siguientes elementos
 
 * **NOMBRE DEL PRODUCTO**: denominación con la que el producto aparecerá en
   pedidos de venta, facturas y demás documentos.
-* **PUEDE SER VENDIDO**: indica si el producto puede seleccionarse en un pedido
-  de venta.
-* **PUEDE SER COMPRADO**: indica si el producto puede seleccionarse en la línea
-  de un pedido de compra, es decir, si la empresa puede adquirirlo directamente.
-* **SE PUEDE RECURRIR**: indica si el producto se factura de forma periódica
+* **VENTAS**: indica si el producto puede seleccionarse en un pedido de venta.
+* **COMPRAS**: indica si el producto puede seleccionarse en la línea de un pedido
+  de compra, es decir, si la empresa puede adquirirlo directamente.
+* **SUSCRIPCIONES**: indica si el producto se factura de forma periódica
   mediante una suscripción. Solo aparece cuando la aplicación Suscripciones está
   instalada.
 
@@ -33,23 +32,25 @@ La parte principal del formulario está formada por los siguientes elementos
    Figura 2. Formulario de alta de los productos. Fuente: elaboración propia a
    partir de Odoo 19 Enterprise.
 
-En la parte superior derecha figura una serie de **botones inteligentes** que
-completan la información de cada producto:
+En la parte superior figura una serie de **botones inteligentes** que completan
+la información de cada producto. Los que no caben en la barra se agrupan en el
+desplegable **MÁS**:
 
-* **EN MANO**: muestra el stock disponible y permite consultar el detalle de las
-  cantidades por ubicación. Desde él se accede también a la opción **ACTUALIZAR
-  CANTIDAD**, que registra un ajuste de inventario.
-* **PRONOSTICADO**: muestra la previsión de existencias teniendo en cuenta las
-  entradas y salidas planificadas.
-* **REGLAS DE REORDENAMIENTO** —o **MÍN / MÁX**, si ya existen reglas
-  definidas—: permite establecer las condiciones del reabastecimiento
+* **A LA MANO** y **PRONOSTICADO**: comparten un mismo botón, visible una vez
+  guardado el producto. Muestran el stock disponible y la previsión de
+  existencias según las entradas y salidas planificadas. Al pulsarlo se abre el
+  reporte pronosticado, desde el que se accede a la opción **ACTUALIZAR
+  CANTIDAD**.
+* **REGLAS DE REORDENAMIENTO** —o **MÍN / MÁX**, si ya existe una regla
+  definida—: permite establecer las condiciones del reabastecimiento
   automático.
 * **LISTA DE MATERIALES**: da acceso a la lista de materiales de fabricación
   asociada al producto.
 * **FABRICADO**, **COMPRADO** y **VENDIDO**: muestran, respectivamente, las
-  órdenes de fabricación, las compras y las ventas del producto.
-* **HISTORIAL DE MOVIMIENTOS**: recoge los movimientos del producto entre las
-  distintas ubicaciones. Sustituye al antiguo botón **TRAZABILIDAD**.
+  órdenes de fabricación, las compras y las ventas del producto. El primero solo
+  aparece cuando el producto ya se ha fabricado alguna vez.
+* **ENTRADA / SALIDA**: recoge los movimientos del producto entre las distintas
+  ubicaciones. Sustituye al antiguo botón **TRAZABILIDAD**.
 
 El menú de engranaje situado junto al nombre del producto contiene, entre otras,
 la opción **ARCHIVAR**, que reemplaza a la antigua casilla **ACTIVO** y permite
@@ -62,20 +63,19 @@ La pestaña **INFORMACIÓN GENERAL** reúne los datos principales:
   de bienes y servicios que se venden conjuntamente.
 * **RASTREAR INVENTARIO**: casilla que determina si Odoo lleva el seguimiento de
   las existencias. Solo está disponible para los productos de tipo **BIENES**.
-* **REFERENCIA INTERNA**: código opcional que facilita la identificación interna
+* **REFERENCIA**: código opcional que facilita la identificación interna
   del producto.
 * **CÓDIGO DE BARRAS**: permite incluir el código de barras del producto, por
   ejemplo en formato EAN13.
-* **CATEGORÍA DE PRODUCTO**: asigna una familia de productos para el control
+* **CATEGORÍA**: asigna una familia de productos para el control
   interno.
 * **PRECIO DE VENTA**: precio base a partir del cual se calcula el importe que
   pagarán los clientes.
-* **COSTE**: coste unitario del producto. Sirve para calcular los márgenes, para
+* **COSTO**: costo unitario del producto. Sirve para calcular los márgenes, para
   valorar el stock en contabilidad y como precio de referencia en los pedidos de
   compra.
-* **POLÍTICA DE CONTROL DE FACTURAS**: cuando el producto se compra, determina
-  si la factura del proveedor se basa en las cantidades pedidas o en las
-  recibidas.
+* **POLÍTICA DE FACTURACIÓN**: determina si al cliente se le factura la cantidad
+  ordenada o la cantidad entregada.
 
 .. important::
    Este es el cambio más relevante respecto a versiones anteriores. Hasta Odoo
@@ -90,30 +90,35 @@ La pestaña **INFORMACIÓN GENERAL** reúne los datos principales:
    activado.
 
 El formulario cuenta además con varias pestañas vinculadas a otras aplicaciones
-del ERP, entre las que destacan **VENTAS**, **COMERCIO ELECTRÓNICO**,
-**COMPRA**, **INVENTARIO**, **CONTABILIDAD** y **ATRIBUTOS Y VARIANTES**. Su
+del ERP, entre las que destacan **ATRIBUTOS Y VARIANTES**, **VENTAS**,
+**PRECIOS**, **COMPRAS**, **INVENTARIO** y **CONTABILIDAD**. Su
 disponibilidad depende de la configuración de cada instalación. La pestaña
 **INVENTARIO**, por ejemplo, presenta las siguientes opciones:
 
-* **RUTAS**: determinan la forma de obtención del producto, ya sea por
-  fabricación propia (**FABRICAR**), por compra a proveedores (**COMPRAR**) o
-  bajo pedido (**REABASTECER SOBRE PEDIDO (MTO)**).
+* **RUTAS**: permiten indicar una forma de obtención particular, como el
+  reabastecimiento bajo pedido (**REABASTECER SOBRE PEDIDO (MTO)**). El campo
+  solo aparece si existe alguna ruta activa que pueda aplicarse a los productos.
 * **PESO** y **VOLUMEN**: magnitudes del producto sin considerar el embalaje.
-* **PLAZO DE ENTREGA DEL CLIENTE** y **TIEMPO DE ENTREGA DE FABRICACIÓN**: días
-  necesarios para servir o para producir el artículo. En versiones anteriores el
-  plazo de entrega se configuraba dentro de la propia regla de reabastecimiento.
+* **PLAZO DE ENTREGA AL CLIENTE**: días necesarios para servir el artículo.
+
+El **PLAZO DE FABRICACIÓN** no se define en la ficha del producto, sino en la
+pestaña **MISCELÁNEO** de su lista de materiales.
 
 Los proveedores que suministran el producto, junto con su plazo de entrega y la
-cantidad mínima exigida, se configuran en la pestaña **COMPRA**.
+cantidad mínima exigida, se configuran en la pestaña **COMPRAS**. En ella se
+encuentra también la **POLÍTICA DE CONTROL**, que determina si la factura del
+proveedor se basa en las cantidades ordenadas o en las recibidas.
 
 .. note::
-   En Odoo 19 no existe el botón **GUARDAR**. Al modificar cualquier campo
-   aparece en la barra de navegación el icono de **nube**, que almacena la
-   información; el icono de **flecha circular** situado junto a él descarta los
-   cambios.
+   En los formularios de Odoo 19 no existe el botón **GUARDAR**. Al modificar
+   cualquier campo aparece junto al nombre del registro el icono de **nube**, que
+   almacena la información; el icono situado a su derecha —un **aspa** en los
+   registros nuevos y una **flecha circular** en los existentes— descarta los
+   cambios. Los botones **GUARDAR** y **DESCARTAR** sí se muestran al editar
+   directamente las líneas de un listado.
 
 Una vez introducidos los productos y sus características, puede consultarlos de
-nuevo en **FABRICACIÓN ‣ PRODUCTOS ‣ PRODUCTOS**, tal y como muestra la figura 3.
+nuevo en **MANUFACTURA ‣ PRODUCTOS ‣ PRODUCTOS**, tal y como muestra la figura 3.
 
 .. figure:: figura_003.png
    :alt: Listado de productos introducidos en el sistema
@@ -128,7 +133,7 @@ La lista de materiales representa la estructura que forman un producto final y
 todos sus componentes, detallados por cantidades. Pueden crearse listas
 complejas, con varios niveles de componentes y subcomponentes.
 
-Para dar de alta una lista de materiales, abra la aplicación **FABRICACIÓN** y
+Para dar de alta una lista de materiales, abra la aplicación **MANUFACTURA** y
 seleccione el submenú **LISTAS DE MATERIALES**, situado dentro del menú
 **PRODUCTOS**. Después pulse **NUEVO**.
 
@@ -137,8 +142,8 @@ Los campos principales que debe completar son:
 * **PRODUCTO**: aquel al que pertenece la lista de materiales.
 * **CANTIDAD**: número de productos finales que produce la lista.
 * **REFERENCIA**: código interno que la identifica.
-* **TIPO DE LDM**: determina si se trata de una lista de materiales normal
-  (**FABRICAR ESTE PRODUCTO**) o de una lista fantasma (**KIT**). Esta última
+* **TIPO DE LISTA DE MATERIALES**: determina si se trata de una lista de
+  materiales normal (**FABRICAR ESTE PRODUCTO**) o de una lista fantasma (**KIT**). Esta última
   hace que, al procesar un pedido de venta, el albarán recoja los componentes en
   lugar del producto terminado.
 
@@ -154,7 +159,7 @@ La figura 4 muestra un ejemplo de formulario de alta de lista de materiales.
    Figura 4. Ejemplo de formulario de alta de lista de materiales. Fuente:
    elaboración propia a partir de Odoo 19 Enterprise.
 
-Las listas creadas se consultan desde **FABRICACIÓN ‣ PRODUCTOS ‣ LISTAS DE
+Las listas creadas se consultan desde **MANUFACTURA ‣ PRODUCTOS ‣ LISTAS DE
 MATERIALES**, tal y como muestra la figura 5.
 
 .. figure:: figura_005.png
@@ -164,9 +169,9 @@ MATERIALES**, tal y como muestra la figura 5.
    elaboración propia a partir de Odoo 19 Enterprise.
 
 Para visualizar su estructura, abra la lista de materiales y pulse el botón
-inteligente **ESTRUCTURA Y COSTE**, situado en la parte superior del formulario.
-También puede marcarla en la vista de lista y emplear la opción **ESTRUCTURA DE
-LA LDM** del menú **IMPRIMIR**.
+inteligente **VISTA GENERAL DE LDM**, situado en la parte superior del
+formulario, que detalla los componentes y su costo. También puede marcarla en la
+vista de lista y emplear el menú **IMPRIMIR**.
 
 A) Reglas de reabastecimiento o punto de pedido
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -182,26 +187,33 @@ Para definirlas, abra la aplicación **INVENTARIO** y, en el menú
 Una vez en el listado, pulse **NUEVO** y cumplimente los campos principales:
 
 * **PRODUCTO**: artículo al que se aplica la regla.
-* **UBICACIÓN**: almacén o ubicación afectados.
-* **CANTIDAD MÍNIMA**: nivel de existencias por debajo del cual se emite la
+* **UBICACIÓN**: ubicación afectada. Solo aparece si está activada la gestión de
+  varias ubicaciones.
+* **MÍNIMO**: nivel de existencias por debajo del cual se emite la
   orden automática.
-* **CANTIDAD MÁXIMA**: nivel hasta el que el sistema repone. Cuando el
+* **MÁXIMO**: nivel hasta el que el sistema repone. Cuando el
   inventario cae por debajo de la cantidad mínima, la orden se dimensiona para
   que el stock resultante alcance esta cifra sin rebasarla.
-* **MÚLTIPLO DE LA CANTIDAD**: la cantidad solicitada será siempre múltiplo de
-  este número.
+* **MÚLTIPLE**: la cantidad solicitada será siempre múltiplo de la unidad o del
+  embalaje indicado. Es una columna opcional, que se activa con el icono de
+  ajustes situado al final del encabezado.
 * **RUTA**: determina si el reabastecimiento se resuelve mediante compra o
   mediante fabricación, cuando el producto admite ambas posibilidades.
 
+El panel lateral **ACTIVAR** distingue las reglas automáticas (**AUTO**), que
+Odoo ejecuta por sí solo, de las manuales (**MANUAL**), que requieren
+pulsar **ORDEN**. El botón **AUTOMATIZAR** convierte una regla manual en
+automática.
+
 .. note::
    El campo **PLAZO DE ENTREGA** ya no forma parte de la regla de
-   reabastecimiento. En Odoo 19 los plazos se configuran en la ficha del
-   producto: el de fabricación, en la pestaña **INVENTARIO**; el de cada
-   proveedor, en la pestaña **COMPRA**.
+   reabastecimiento. En Odoo 19 el plazo de fabricación se configura en
+   la pestaña **MISCELÁNEO** de la lista de materiales y el de cada proveedor, en
+   la pestaña **COMPRAS** de la ficha del producto.
 
-Para retirar una regla que ya no se necesite, utilice el menú de tres puntos
-situado al final de la línea y elija **ARCHIVAR**. Los cambios se almacenan con
-el icono de nube.
+Para retirar una regla que ya no se necesite, marque su casilla y elija
+**ARCHIVAR** en el menú **ACCIONES**. Los cambios de las líneas se almacenan con
+el botón **GUARDAR**.
 
 .. figure:: figura_006.png
    :alt: Formulario de creación de reglas de reabastecimiento
@@ -217,12 +229,14 @@ B) Niveles de inventario
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
 La forma más sencilla de fijar los niveles de inventario es hacerlo desde la
-ficha del producto, a la que se accede en **FABRICACIÓN ‣ PRODUCTOS ‣
+ficha del producto, a la que se accede en **MANUFACTURA ‣ PRODUCTOS ‣
 PRODUCTOS** pulsando sobre el artículo elegido.
 
-Una vez abierta la ficha, pulse el botón inteligente **EN MANO**. En la pantalla
-de ajuste de inventario que se abre, cumplimente la columna **CANTIDAD CONTADA**
-y pulse **APLICAR**, tal y como detalla la figura 7.
+Una vez abierta la ficha, pulse el botón inteligente **A LA MANO** y, en el
+reporte pronosticado que se abre, el botón **ACTUALIZAR CANTIDAD**, tal y como
+detalla la figura 7. Se muestra entonces el listado de ubicaciones del producto:
+introduzca la cantidad real en la columna de existencias y pulse **GUARDAR**. El
+ajuste se aplica de inmediato.
 
 .. figure:: figura_007.png
    :alt: Opción disponible para actualizar el nivel de inventario de un producto
@@ -232,8 +246,9 @@ y pulse **APLICAR**, tal y como detalla la figura 7.
 
 .. note::
    El mismo ajuste puede realizarse de forma masiva desde **INVENTARIO ‣
-   OPERACIONES ‣ AJUSTES FÍSICOS DE INVENTARIO**, opción recomendable cuando hay
-   que inicializar el stock de todo el catálogo.
+   OPERACIONES ‣ INVENTARIO FÍSICO**: rellene la columna **CONTADO** y pulse
+   **APLICAR TODO**. Es la opción recomendable cuando hay que inicializar el
+   stock de todo el catálogo.
 
 Tras introducir los datos, el listado de productos y componentes queda como
 muestra la figura 8.
@@ -259,44 +274,47 @@ personalidad jurídica (véase figura 9).
    Figura 9. Formulario de alta de clientes. Fuente: elaboración propia a partir
    de Odoo 19 Enterprise.
 
-En el ejemplo se elige la opción **COMPAÑÍA**. Si se optara por una persona
-física, aparecerían dos campos adicionales: puesto de trabajo y título.
+En el ejemplo se elige la opción **EMPRESA**. Si se optara por **PERSONA**,
+aparecerían dos campos adicionales: la empresa a la que pertenece y su puesto de
+trabajo.
 
-Los campos principales del formulario de una compañía son:
+Los campos principales del formulario de una empresa son:
 
 * **NOMBRE**: razón social del cliente.
 * **DIRECCIÓN**: domicilio del cliente.
-* **NIF**: número de identificación fiscal, imprescindible para la facturación.
+* **NÚMERO DE IDENTIFICACIÓN FISCAL**: imprescindible para la facturación. Su
+  denominación varía según el país; en Ecuador corresponde al RUC.
 * **SITIO WEB**: dirección de su página web.
 * **ETIQUETAS**: palabras clave que permiten organizar y filtrar los contactos.
-* **TELÉFONO** y **MÓVIL**.
+* **TELÉFONO**: número de contacto principal.
 * **CORREO ELECTRÓNICO**: dirección principal de la empresa cliente.
 * **IDIOMA**: lengua preferida del cliente. Si el idioma está instalado en el
   ERP, los documentos asociados se imprimirán en él.
 
-En la parte superior derecha aparecen los siguientes botones inteligentes:
+En la parte superior aparecen, entre otros, los siguientes botones inteligentes:
 
 * **FACTURADO**: muestra el importe facturado al cliente y las facturas
   emitidas.
 * **VENTAS**: recoge el valor de los presupuestos elaborados y de los pedidos
   realizados.
-* **CONTACTOS Y DIRECCIONES**: reúne las personas de contacto y las direcciones
-  alternativas de facturación y entrega.
+
+La pestaña **CONTACTOS** reúne las personas de contacto y las direcciones
+alternativas de facturación y entrega, que se añaden con **AGREGAR CONTACTO**.
 
 La opción **ARCHIVAR**, disponible en el menú de engranaje situado junto al
 nombre del contacto, sustituye a la antigua casilla **ACTIVO** y permite retirar
 un cliente sin borrar su histórico.
 
-La pestaña **NOTAS INTERNAS** admite cualquier información de uso interno en
+La pestaña **NOTAS** admite cualquier información de uso interno en
 formato libre. Recuerde guardar los datos con el icono de nube.
 
 Alta de proveedores
 ===================
 
-Para dar de alta a un proveedor, abra la aplicación **COMPRA** y seleccione el
+Para dar de alta a un proveedor, abra la aplicación **COMPRAS** y seleccione el
 submenú **PROVEEDORES**, dentro del menú **ÓRDENES**. En la nueva pantalla pulse
 **NUEVO**. Al igual que ocurre con los clientes, el primer dato relevante es el
-tipo de proveedor: persona física con actividad económica o compañía con
+tipo de proveedor: persona física con actividad económica o empresa con
 personalidad jurídica. El campo correspondiente se sitúa en la parte superior de
 la pantalla, tal y como destaca la figura 10.
 
@@ -306,36 +324,37 @@ la pantalla, tal y como destaca la figura 10.
    Figura 10. Formulario de alta de proveedores. Fuente: elaboración propia a
    partir de Odoo 19 Enterprise.
 
-Se opta de nuevo por **COMPAÑÍA**, cuyos campos coinciden con los descritos para
+Se opta de nuevo por **EMPRESA**, cuyos campos coinciden con los descritos para
 los clientes.
 
-En la parte superior derecha figuran estos botones inteligentes:
+En la parte superior, o dentro del desplegable **MÁS**, figuran estos botones
+inteligentes:
 
-* **FACTURAS DE PROVEEDOR**: muestra el importe acumulado de las facturas
-  emitidas por el proveedor.
-* **COMPRAS**: recoge el valor de las órdenes de compra acumuladas.
+* **FACTURAS DE PROVEEDORES**: muestra el número de facturas emitidas por el
+  proveedor. Solo aparece cuando ya existe alguna.
+* **COMPRAS**: recoge el número de órdenes de compra realizadas.
 
-Como en el caso de los clientes, la pestaña **NOTAS INTERNAS** permite añadir
+Como en el caso de los clientes, la pestaña **NOTAS** permite añadir
 información de uso interno, y los datos se almacenan con el icono de nube.
 
 Para cerrar el proceso conviene relacionar cada componente con el proveedor que
 lo suministra, lo que facilitará la creación de órdenes de reabastecimiento y de
-compra. Acceda a **FABRICACIÓN ‣ PRODUCTOS ‣ PRODUCTOS** y seleccione uno de los
-artículos del listado. En su ficha, abra directamente la pestaña **COMPRA** y
+compra. Acceda a **MANUFACTURA ‣ PRODUCTOS ‣ PRODUCTOS** y seleccione uno de los
+artículos del listado. En su ficha, abra directamente la pestaña **COMPRAS** y
 pulse **AGREGAR UNA LÍNEA** para introducir el proveedor, el precio, la cantidad
 mínima y el plazo de entrega, tal y como muestra la figura 11.
 
 .. figure:: figura_011.png
-   :alt: Asignación de un proveedor en la pestaña Compra de un componente
+   :alt: Asignación de un proveedor en la pestaña Compras de un componente
 
-   Figura 11. Asignación de un proveedor en la pestaña Compra de un componente.
+   Figura 11. Asignación de un proveedor en la pestaña Compras de un componente.
    Fuente: elaboración propia a partir de Odoo 19 Enterprise.
 
 Realización de búsquedas y aplicación de filtros
 ================================================
 
 Para practicar con los filtros, abra por ejemplo **VENTAS ‣ PRODUCTOS ‣
-PRODUCTOS**. Esta pantalla aplica por defecto el filtro **PUEDE SER VENDIDO**,
+PRODUCTOS**. Esta pantalla aplica por defecto el filtro **VENTAS**,
 visible en la barra de búsqueda (véase figura 12).
 
 .. figure:: figura_012.png
@@ -344,7 +363,7 @@ visible en la barra de búsqueda (véase figura 12).
    Figura 12. Búsqueda y filtro. Fuente: elaboración propia a partir de Odoo 19
    Enterprise.
 
-Al pulsar el aspa (✕) del filtro **PUEDE SER VENDIDO**, este desaparece y se
+Al pulsar el aspa (✕) del filtro **VENTAS**, este desaparece y se
 muestran todos los productos y componentes de la empresa, tal como recoge la
 figura 13.
 
@@ -366,13 +385,15 @@ POR** y **FAVORITOS** (véase figura 14).
    propia a partir de Odoo 19 Enterprise.
 
 La columna **FILTROS** ofrece distintas opciones para acotar los resultados. Al
-elegir **PRODUCTOS DISPONIBLES**, por ejemplo, solo se muestran los artículos con
-existencias.
+elegir **BIENES**, por ejemplo, se excluyen los servicios y los combos.
 
-La opción **AÑADIR FILTRO PERSONALIZADO**, al final de esa misma columna, permite
+La opción **FILTRO PERSONALIZADO**, al final de esa misma columna, permite
 definir condiciones específicas. Al pulsarla se abre un editor en el que se
-seleccionan el campo, el operador y el valor buscado; varias condiciones pueden
-encadenarse mediante los conectores **todos** y **cualquiera** (véase figura 15).
+seleccionan el campo, el operador y el valor buscado. En la figura 15, por
+ejemplo, se buscan los productos con existencias: aquellos cuya **CANTIDAD A LA
+MANO** es mayor que cero. Con **NUEVA REGLA** se añaden más condiciones, que
+pueden encadenarse mediante los conectores **todas** y **cualquiera**. Para
+aplicar el filtro, pulse **BÚSQUEDA**.
 
 .. figure:: figura_015.png
    :alt: Aplicación de filtro personalizado
